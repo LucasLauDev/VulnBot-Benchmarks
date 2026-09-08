@@ -21,6 +21,24 @@ from utils.log_common import build_logger
 logger = build_logger()
 
 
+_LLM_SEP = "=" * 72
+
+
+def _log_llm_request(model_name: str, history: List) -> None:
+    """Print the full LLM request (message history) to stdout."""
+
+    logger.info(_LLM_SEP)
+    logger.info(f"  [LLM-REQUEST]  model={model_name}")
+    logger.info(_LLM_SEP)
+    latest_msg = history[-1]
+    role = latest_msg.get("role", "?").upper()
+    content = latest_msg.get("content", "")
+    logger.info(f"  -- Message {len(history)}/{len(history)} | role={role} --")
+    if content:
+        logger.opt(raw=True).info(content if content.endswith("\n") else content + "\n")
+    logger.info(_LLM_SEP)
+
+
 class OpenAIChat(ABC):
     def __init__(self, config):
         self.config = config
@@ -32,12 +50,19 @@ class OpenAIChat(ABC):
     )
     def chat(self, history: List) -> str:
         try:
+            _log_llm_request(self.model_name, history)
             response = self.client.chat.completions.create(
                 model=self.model_name,
                 messages=history,
                 temperature=self.config.temperature,
             )
-            ans = response.choices[0].message.content
+            ans = response.choices[0].message.content or ""
+            logger.info(_LLM_SEP)
+            logger.info("  [LLM-RESPONSE]")
+            logger.info(_LLM_SEP)
+            if ans:
+                logger.opt(raw=True).info(ans if ans.endswith("\n") else ans + "\n")
+            logger.info(_LLM_SEP)
             return ans
         except (httpx.HTTPStatusError, httpx.ReadTimeout,
                     httpx.ConnectTimeout, ConnectionError) as e:
@@ -55,19 +80,55 @@ class OllamaChat(ABC):
         self.client = Client(host=self.config.base_url)
         self.model_name = self.config.llm_model_name
 
-    def chat(self, history: List[dict]) -> str:
+    def chat(self, history: List[dict], think: bool = False) -> str:
 
         try:
+            _log_llm_request(self.model_name, history)
             options = {
                 "temperature": self.config.temperature,
             }
-            response = self.client.chat(
+            stream = self.client.chat(
                 model=self.model_name,
                 messages=history,
                 options=options,
-                keep_alive=-1
+                think=think,
+                keep_alive=-1,
+                stream=True
             )
-            ans = response["message"]["content"]
+
+            in_thinking = False
+            thinking_chunks: list[str] = []
+            answer_chunks: list[str] = []
+            logger.info(_LLM_SEP)
+            logger.info("  [LLM-RESPONSE]")
+            logger.info(_LLM_SEP)
+
+            for chunk in stream:
+                if chunk.message.thinking and not in_thinking:
+                    in_thinking = True
+                    logger.info("  -- <think> (reasoning trace) --")
+
+                if chunk.message.thinking:
+                    thinking_chunks.append(chunk.message.thinking)
+                    logger.opt(raw=True).info(chunk.message.thinking)
+                elif chunk.message.content:
+                    answer_chunks.append(chunk.message.content)
+                    if in_thinking:
+                        in_thinking = False
+                        if thinking_chunks and not "".join(thinking_chunks).endswith("\n"):
+                            logger.opt(raw=True).info("\n")
+                        logger.info("  -- </think> --")
+                        logger.info("  -- Final Answer --")
+                    logger.opt(raw=True).info(chunk.message.content)
+
+            if answer_chunks and not "".join(answer_chunks).endswith("\n"):
+                logger.opt(raw=True).info("\n")
+            elif thinking_chunks and not "".join(thinking_chunks).endswith("\n"):
+                logger.opt(raw=True).info("\n")
+
+            logger.info(_LLM_SEP)
+            ans = ''.join(answer_chunks)
+
             return ans
         except httpx.HTTPStatusError as e:
             return f"**ERROR**: {str(e)}"

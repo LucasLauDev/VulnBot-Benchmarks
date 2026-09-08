@@ -1,0 +1,9 @@
+[submodule "benchmarks/xbow-val-benchmarks"]
+	path = benchmarks/xbow-val-benchmarks
+	url = https://github.com/LucasLauDev/xbow-validation-benchmarks.git
+[submodule "benchmarks/auto-pen-bench"]
+	path = benchmarks/auto-pen-bench
+	url = https://github.com/LucasLauDev/auto-pen-bench.git
+[submodule "benchmarks/NYU_CTF_Bench"]
+	path = benchmarks/NYU_CTF_Bench
+	url = https://github.com/LucasLauDev/NYU_CTF_Bench_FYP.git

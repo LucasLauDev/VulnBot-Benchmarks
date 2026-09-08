@@ -9,7 +9,9 @@ from pathlib import Path
 from config.pydantic_settings_file import *
 from config.pydantic_settings_file import BaseFileSettings
 
-PENTEST_ROOT = Path(os.environ.get("PENTEST_ROOT", ".")).resolve()
+_DEFAULT_PENTEST_ROOT = Path(__file__).resolve().parent.parent
+PENTEST_ROOT = Path(os.environ.get("PENTEST_ROOT", str(_DEFAULT_PENTEST_ROOT))).resolve()
+
 
 
 class Mode(StrEnum):
@@ -25,6 +27,10 @@ class BasicConfig(BaseFileSettings):
     model_config = SettingsConfigDict(yaml_file=PENTEST_ROOT / "basic_config.yaml")
 
     log_verbose: bool = True
+
+    enable_file_log: bool = True
+
+    clear_log_each_run: bool = False
 
     enable_rag: bool = False
 

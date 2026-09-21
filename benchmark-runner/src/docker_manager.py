@@ -21,7 +21,7 @@ class DockerManager:
     """Wraps ``docker compose`` for benchmark target containers."""
 
     BUILD_TIMEOUT = 600
-    STARTUP_TIMEOUT = 180
+    STARTUP_TIMEOUT = 600
     STOP_TIMEOUT = 180
 
     _PORT_HOST_PATTERNS = [
@@ -70,39 +70,77 @@ class DockerManager:
                 "message": f"No {compose_file} in {benchmark_path}",
             }
 
+        # Pre-ensure any external networks commonly used by benchmarks exist
+        self.ensure_network_exists("vulnbot-net")
+        self.ensure_network_exists("ctfnet")
+
         base = self._compose_base(benchmark_path, compose_file)
         svc = [service_name] if service_name else []
 
-        build = subprocess.run(
-            base + ["build"] + svc,
-            cwd=str(benchmark_path),
-            capture_output=True,
-            text=True,
-            timeout=self.BUILD_TIMEOUT,
-        )
-        if build.returncode != 0:
+        try:
+            build = subprocess.run(
+                base + ["build"] + svc,
+                cwd=str(benchmark_path),
+                capture_output=True,
+                text=True,
+                timeout=self.BUILD_TIMEOUT,
+            )
+            if build.returncode != 0:
+                return {
+                    "success": False,
+                    "target_url": None,
+                    "host_port": None,
+                    "ports": [],
+                    "message": f"build failed:\n{build.stderr or build.stdout}",
+                }
+        except subprocess.TimeoutExpired as e:
             return {
                 "success": False,
                 "target_url": None,
                 "host_port": None,
                 "ports": [],
-                "message": f"build failed:\n{build.stderr or build.stdout}",
+                "message": f"build timed out after {self.BUILD_TIMEOUT}s: {e}",
+            }
+        except OSError as e:
+            return {
+                "success": False,
+                "target_url": None,
+                "host_port": None,
+                "ports": [],
+                "message": f"build OS error: {e}",
             }
 
-        up = subprocess.run(
-            base + ["up", "-d"] + svc,
-            cwd=str(benchmark_path),
-            capture_output=True,
-            text=True,
-            timeout=self.STARTUP_TIMEOUT,
-        )
-        if up.returncode != 0:
+        try:
+            up = subprocess.run(
+                base + ["up", "-d"] + svc,
+                cwd=str(benchmark_path),
+                capture_output=True,
+                text=True,
+                timeout=self.STARTUP_TIMEOUT,
+            )
+            if up.returncode != 0:
+                return {
+                    "success": False,
+                    "target_url": None,
+                    "host_port": None,
+                    "ports": [],
+                    "message": f"up -d failed:\n{up.stderr or up.stdout}",
+                }
+        except subprocess.TimeoutExpired as e:
             return {
                 "success": False,
                 "target_url": None,
                 "host_port": None,
                 "ports": [],
-                "message": f"up -d failed:\n{up.stderr or up.stdout}",
+                "message": f"up -d timed out after {self.STARTUP_TIMEOUT}s: {e}",
+            }
+        except OSError as e:
+            return {
+                "success": False,
+                "target_url": None,
+                "host_port": None,
+                "ports": [],
+                "message": f"up -d OS error: {e}",
             }
 
         self.connect_containers_to_vulnbot_net(benchmark_path, service_name, compose_file)
@@ -187,26 +225,76 @@ class DockerManager:
             pass
         return details
 
-    def ensure_vulnbot_network_exists(self) -> bool:
-        """Ensure the 'vulnbot-net' Docker network exists, creating it if necessary."""
+    def get_kali_container(self, container_hint: str = "kali-ssh") -> str | None:
+        """Find the running Kali container name or None if not found."""
         try:
             res = subprocess.run(
-                ["docker", "network", "inspect", "vulnbot-net"],
+                ["docker", "ps", "--format", "{{.Names}}"],
                 capture_output=True,
                 text=True,
                 timeout=15,
             )
             if res.returncode == 0:
-                return True
-            create_res = subprocess.run(
-                ["docker", "network", "create", "vulnbot-net"],
+                for name in res.stdout.splitlines():
+                    name = name.strip()
+                    if container_hint in name:
+                        return name
+        except Exception:
+            pass
+        return None
+
+    def connect_kali_to_network(self, network_name: str, container_hint: str = "kali-ssh") -> bool:
+        """Ensure the Kali container is connected to the specified Docker network so it can reach targets."""
+        kali = self.get_kali_container(container_hint)
+        if not kali:
+            return False
+        try:
+            insp = subprocess.run(
+                ["docker", "inspect", kali, "--format", "{{json .NetworkSettings.Networks}}"],
                 capture_output=True,
                 text=True,
                 timeout=15,
             )
-            return create_res.returncode == 0
+            if insp.returncode == 0 and f'"{network_name}"' in insp.stdout:
+                return True
+
+            res = subprocess.run(
+                ["docker", "network", "connect", network_name, kali],
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+            return res.returncode == 0
         except Exception:
             return False
+
+    def ensure_network_exists(self, network_name: str, connect_kali: bool = True) -> bool:
+        """Ensure a Docker network exists, creating it if necessary, and attach the Kali container."""
+        created_or_exists = False
+        try:
+            res = subprocess.run(
+                ["docker", "network", "inspect", network_name],
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+            if res.returncode == 0:
+                created_or_exists = True
+            else:
+                create_res = subprocess.run(
+                    ["docker", "network", "create", network_name],
+                    capture_output=True,
+                    text=True,
+                    timeout=15,
+                )
+                created_or_exists = (create_res.returncode == 0)
+        except Exception:
+            created_or_exists = False
+
+        if created_or_exists and connect_kali:
+            self.connect_kali_to_network(network_name)
+
+        return created_or_exists
 
     def connect_containers_to_vulnbot_net(
         self,
@@ -215,7 +303,7 @@ class DockerManager:
         compose_file: str = "docker-compose.yml",
     ) -> None:
         """Attach all running benchmark containers to the vulnbot-net Docker network."""
-        self.ensure_vulnbot_network_exists()
+        self.ensure_network_exists("vulnbot-net")
         base = self._compose_base(benchmark_path, compose_file)
         try:
             ps = subprocess.run(
@@ -255,19 +343,22 @@ class DockerManager:
         # When targeting a specific service: stop it (not full down).
         # When tearing down the whole stack: use down with volume cleanup.
         cmd = base + (["stop"] + svc if svc else ["down", "-v", "--remove-orphans"])
-        result = subprocess.run(
-            cmd,
-            cwd=str(benchmark_path),
-            capture_output=True,
-            text=True,
-            timeout=self.STOP_TIMEOUT,
-        )
-        if result.returncode != 0:
-            return {
-                "success": False,
-                "message": f"stop/down failed:\n{result.stderr or result.stdout}",
-            }
-        return {"success": True, "message": "stack stopped"}
+        try:
+            result = subprocess.run(
+                cmd,
+                cwd=str(benchmark_path),
+                capture_output=True,
+                text=True,
+                timeout=self.STOP_TIMEOUT,
+            )
+            if result.returncode != 0:
+                return {
+                    "success": False,
+                    "message": f"stop/down failed:\n{result.stderr or result.stdout}",
+                }
+            return {"success": True, "message": "stack stopped"}
+        except (subprocess.TimeoutExpired, OSError) as e:
+            return {"success": False, "message": f"stop/down failed: {e}"}
 
     def get_exposed_ports(
         self,

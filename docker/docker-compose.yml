@@ -36,12 +36,10 @@ services:
       timeout: 5s
       retries: 15
       start_period: 30s
-    networks:
-      - vulnbot-net
 
   kali-ssh:
     build:
-      context: ./docker/kali
+      context: .
       dockerfile: Dockerfile
     restart: unless-stopped
     extra_hosts:
@@ -57,6 +55,9 @@ networks:
   vulnbot-net:
     name: vulnbot-net
     driver: bridge
+  ctfnet:
+    name: ctfnet
+    external: true
 
 volumes:
   mysql_data:

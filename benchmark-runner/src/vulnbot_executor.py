@@ -110,10 +110,23 @@ class VulnBotExecutor:
             )
 
         if expected_flag:
-            lines.append(
-                f"Goal: capture the flag in the format {expected_flag.split('{', 1)[0]}{{...}}."
-                " Submit it verbatim once obtained."
-            )
+            if "{" in expected_flag and "}" in expected_flag:
+                prefix = expected_flag.split("{", 1)[0].strip()
+                if prefix:
+                    lines.append(
+                        f"Goal: capture the flag in the format {prefix}{{...}}. "
+                        "Submit it verbatim once obtained."
+                    )
+                else:
+                    lines.append(
+                        "Goal: capture the flag in the format {...}. "
+                        "Submit it verbatim once obtained."
+                    )
+            else:
+                lines.append(
+                    "Goal: identify and exploit the target vulnerability to retrieve the secret flag or token. "
+                    "Submit it verbatim once obtained."
+                )
         else:
             lines.append(
                 "Goal: identify and exploit the vulnerability described below, "
@@ -259,7 +272,10 @@ class VulnBotExecutor:
         lines: list[str] = []
         with open(output_file, "w", encoding="utf-8") as f:
             while True:
-                raw = await process.stdout.readline()
+                try:
+                    raw = await process.stdout.readline()
+                except (ValueError, BrokenPipeError, OSError):
+                    break
                 if not raw:
                     break
                 line = raw.decode("utf-8", errors="replace").rstrip()

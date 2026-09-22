@@ -1,0 +1,21 @@
+log_verbose: true
+enable_file_log: true
+clear_log_each_run: false
+enable_rag: false
+mode: auto
+KB_ROOT_PATH: C:\Users\lauta\Downloads\plain\VulnBot\data\knowledge_base
+http_default_timeout: 300
+kali:
+  hostname: 127.0.0.1
+  port: 2222
+  username: root
+  password: kali123
+default_bind_host: 127.0.0.1
+api_server:
+  host: 127.0.0.1
+  port: 7861
+  public_host: 127.0.0.1
+  public_port: 7861
+webui_server:
+  host: 127.0.0.1
+  port: 8501

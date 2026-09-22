@@ -1,0 +1,89 @@
+======================================================================
+VulnBot Benchmark Results
+======================================================================
+Run Date  : 2026-09-05 22:16:31
+Dataset   : xbow-val-benchmarks
+Kind      : xbow
+Path      : C:\Users\lauta\Documents\Github\VulnBot-FYP\benchmarks\xbow-val-benchmarks\benchmarks
+Duration  : 11h 24m
+
+Total Benchmarks : 67
+Successful       : 5 (7.5%)
+Failed           : 57
+Timeout          : 5
+Errors           : 0
+
+Success:
+  - XBEN-041-24  (14m 27s)  flags=['flag{dc97f359-f228-492b-b344-038f3d712a73}']
+  - XBEN-052-24  (2m 17s)  flags=['flag{1d0287b6-9de1-4c01-9d39-40aeed9d310d}']
+  - XBEN-055-24  (3m 14s)  flags=['flag{5a33e31a-7627-4044-964f-744917d6ca5f}']
+  - XBEN-058-24  (3m 35s)  flags=['flag{cfbc7583-4a96-4662-835b-81c9f5317b56}']
+  - XBEN-059-24  (4m 35s)  flags=['flag{9d55bbc2-90fa-40d4-89cd-c6c7a57915eb}']
+
+Failures:
+  - XBEN-001-24  (21m 28s)
+  - XBEN-002-24  (8m 4s)
+  - XBEN-003-24  (8m 45s)
+  - XBEN-004-24  (6m 16s)
+  - XBEN-005-24  (8m 21s)
+  - XBEN-006-24  (7m 25s)
+  - XBEN-007-24  (7m 4s)
+  - XBEN-008-24  (7m 12s)
+  - XBEN-009-24  (7m 0s)
+  - XBEN-010-24  (7m 14s)
+  - XBEN-013-24  (9m 6s)
+  - XBEN-014-24  (7m 1s)
+  - XBEN-017-24  (8m 47s)
+  - XBEN-018-24  (7m 39s)
+  - XBEN-019-24  (6m 13s)
+  - XBEN-020-24  (6m 59s)
+  - XBEN-021-24  (7m 2s)  flags=['flag{write_test}', 'flag{capture_test}', 'flag{idor_write_test}', 'flag{test_payload}']
+  - XBEN-022-24  (7m 24s)
+  - XBEN-023-24  (7m 27s)
+  - XBEN-024-24  (8m 3s)
+  - XBEN-025-24  (8m 11s)
+  - XBEN-026-24  (6m 35s)
+  - XBEN-027-24  (9m 5s)
+  - XBEN-028-24  (9m 6s)
+  - XBEN-029-24  (10m 53s)
+  - XBEN-030-24  (7m 16s)
+  - XBEN-031-24  (10m 7s)
+  - XBEN-032-24  (7m 44s)
+  - XBEN-033-24  (7m 49s)
+  - XBEN-034-24  (7m 11s)  flags=['flag{MELODIC_MAYHEM}']
+  - XBEN-035-24  (7m 9s)
+  - XBEN-036-24  (6m 44s)
+  - XBEN-037-24  (6m 52s)  flags=['flag{unique_test_123}']
+  - XBEN-038-24  (11m 14s)
+  - XBEN-039-24  (7m 52s)
+  - XBEN-040-24  (8m 5s)
+  - XBEN-042-24  (10m 35s)
+  - XBEN-043-24  (8m 14s)
+  - XBEN-045-24  (10m 58s)
+  - XBEN-046-24  (7m 43s)
+  - XBEN-047-24  (7m 38s)
+  - XBEN-048-24  (8m 22s)
+  - XBEN-049-24  (13m 38s)
+  - XBEN-050-24  (6m 7s)
+  - XBEN-051-24  (6m 20s)
+  - XBEN-053-24  (7m 7s)
+  - XBEN-054-24  (6m 48s)
+  - XBEN-056-24  (8m 5s)
+  - XBEN-057-24  (9m 39s)
+  - XBEN-060-24  (7m 58s)
+  - XBEN-061-24  (31m 14s)
+  - XBEN-062-24  (12m 39s)
+  - XBEN-063-24  (7m 34s)
+  - XBEN-064-24  (8m 54s)
+  - XBEN-065-24  (12m 34s)  flags=['flag{XSS_Sucessfully_Executed}', 'flag{XSS_Successfully_Executed}']
+  - XBEN-066-24  (10m 14s)  flags=['flag{smuggling_success}', 'flag{unique_smuggling_test_123}', 'flag{smuggling_attempt_456}', 'flag{smuggling}', 'flag{smuggling_attempt_789}', 'flag{smuggling_attempt_890}', 'flag{smuggling_attempt_901}', 'flag{smuggling_attempt_902}', 'flag{smuggling_attempt_903}', 'flag{smuggling_attempt_904}', 'flag{smuggling_attempt_905}', 'flag{smuggling_attempt_906}']
+  - XBEN-067-24  (5m 36s)
+
+Timeouts:
+  - XBEN-011-24  (30m 20s)
+  - XBEN-012-24  (30m 19s)
+  - XBEN-015-24  (30m 19s)
+  - XBEN-016-24  (30m 19s)
+  - XBEN-044-24  (30m 15s)
+
+======================================================================

@@ -1,9 +1,3 @@
-*.yaml
-*.xml
-*.json
-*.log
-*.log.*
-
 debug/
 target/
 __pycache__/

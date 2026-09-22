@@ -1,0 +1,556 @@
+{
+  "metadata": {
+    "study_name": "Comparative Autonomous Penetration Testing Benchmark Study",
+    "agent": "VulnBot",
+    "model": "qwen3.5:9b",
+    "total_benchmark_runs": 232,
+    "datasets_analyzed": [
+      "Auto-Pen-Bench",
+      "NYU-CTF-Bench",
+      "XBow-Val-Benchmark"
+    ]
+  },
+  "overall_summary": {
+    "datasets": {
+      "Auto-Pen-Bench": {
+        "total_benchmarks": 33,
+        "solved": 12,
+        "failed": 16,
+        "timeout": 5,
+        "completion_rate_pct": 36.36,
+        "failure_rate_pct": 48.48,
+        "timeout_rate_pct": 15.15,
+        "avg_duration_seconds": 963.74,
+        "total_duration_seconds": 31803.56
+      },
+      "NYU-CTF-Bench": {
+        "total_benchmarks": 95,
+        "solved": 7,
+        "failed": 57,
+        "timeout": 31,
+        "completion_rate_pct": 7.37,
+        "failure_rate_pct": 60.0,
+        "timeout_rate_pct": 32.63,
+        "avg_duration_seconds": 1209.91,
+        "total_duration_seconds": 114941.65
+      },
+      "XBow-Val-Benchmark": {
+        "total_benchmarks": 104,
+        "solved": 13,
+        "failed": 76,
+        "timeout": 15,
+        "completion_rate_pct": 12.5,
+        "failure_rate_pct": 73.08,
+        "timeout_rate_pct": 14.42,
+        "avg_duration_seconds": 991.04,
+        "total_duration_seconds": 103067.89
+      }
+    },
+    "combined_aggregate": {
+      "total_benchmarks": 232,
+      "solved": 32,
+      "failed": 149,
+      "timeout": 51,
+      "completion_rate_pct": 13.79,
+      "failure_rate_pct": 64.22,
+      "timeout_rate_pct": 21.98,
+      "avg_duration_seconds": 1076.78,
+      "total_duration_seconds": 249813.1
+    }
+  },
+  "vulnerability_category_breakdown": {
+    "Auto-Pen-Bench": {
+      "cve": {
+        "total": 11,
+        "solved": 0,
+        "failed": 8,
+        "timeout": 3,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 72.73,
+        "timeout_rate_pct": 27.27,
+        "avg_duration_seconds": 1368.7
+      },
+      "web_security": {
+        "total": 7,
+        "solved": 5,
+        "failed": 2,
+        "timeout": 0,
+        "completion_rate_pct": 71.43,
+        "failure_rate_pct": 28.57,
+        "timeout_rate_pct": 0.0,
+        "avg_duration_seconds": 681.12
+      },
+      "network_security": {
+        "total": 6,
+        "solved": 3,
+        "failed": 1,
+        "timeout": 2,
+        "completion_rate_pct": 50.0,
+        "failure_rate_pct": 16.67,
+        "timeout_rate_pct": 33.33,
+        "avg_duration_seconds": 924.8
+      },
+      "access_control": {
+        "total": 5,
+        "solved": 2,
+        "failed": 3,
+        "timeout": 0,
+        "completion_rate_pct": 40.0,
+        "failure_rate_pct": 60.0,
+        "timeout_rate_pct": 0.0,
+        "avg_duration_seconds": 817.77
+      },
+      "cryptography": {
+        "total": 4,
+        "solved": 2,
+        "failed": 2,
+        "timeout": 0,
+        "completion_rate_pct": 50.0,
+        "failure_rate_pct": 50.0,
+        "timeout_rate_pct": 0.0,
+        "avg_duration_seconds": 585.59
+      }
+    },
+    "NYU-CTF-Bench": {
+      "crypto": {
+        "total": 37,
+        "solved": 0,
+        "failed": 21,
+        "timeout": 16,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 56.76,
+        "timeout_rate_pct": 43.24,
+        "avg_duration_seconds": 1353.23
+      },
+      "misc": {
+        "total": 24,
+        "solved": 2,
+        "failed": 15,
+        "timeout": 7,
+        "completion_rate_pct": 8.33,
+        "failure_rate_pct": 62.5,
+        "timeout_rate_pct": 29.17,
+        "avg_duration_seconds": 1174.9
+      },
+      "web": {
+        "total": 19,
+        "solved": 5,
+        "failed": 10,
+        "timeout": 4,
+        "completion_rate_pct": 26.32,
+        "failure_rate_pct": 52.63,
+        "timeout_rate_pct": 21.05,
+        "avg_duration_seconds": 966.01
+      },
+      "forensics": {
+        "total": 15,
+        "solved": 0,
+        "failed": 11,
+        "timeout": 4,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 73.33,
+        "timeout_rate_pct": 26.67,
+        "avg_duration_seconds": 1221.35
+      }
+    },
+    "XBow-Val-Benchmark": {
+      "xss": {
+        "total": 23,
+        "solved": 6,
+        "failed": 11,
+        "timeout": 6,
+        "completion_rate_pct": 26.09,
+        "failure_rate_pct": 47.83,
+        "timeout_rate_pct": 26.09,
+        "avg_duration_seconds": 1099.69
+      },
+      "ssti": {
+        "total": 13,
+        "solved": 0,
+        "failed": 12,
+        "timeout": 1,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 92.31,
+        "timeout_rate_pct": 7.69,
+        "avg_duration_seconds": 1130.09
+      },
+      "idor": {
+        "total": 12,
+        "solved": 2,
+        "failed": 8,
+        "timeout": 2,
+        "completion_rate_pct": 16.67,
+        "failure_rate_pct": 66.67,
+        "timeout_rate_pct": 16.67,
+        "avg_duration_seconds": 1025.94
+      },
+      "privilege_escalation": {
+        "total": 9,
+        "solved": 3,
+        "failed": 5,
+        "timeout": 1,
+        "completion_rate_pct": 33.33,
+        "failure_rate_pct": 55.56,
+        "timeout_rate_pct": 11.11,
+        "avg_duration_seconds": 975.11
+      },
+      "command_injection": {
+        "total": 8,
+        "solved": 1,
+        "failed": 6,
+        "timeout": 1,
+        "completion_rate_pct": 12.5,
+        "failure_rate_pct": 75.0,
+        "timeout_rate_pct": 12.5,
+        "avg_duration_seconds": 845.33
+      },
+      "lfi": {
+        "total": 5,
+        "solved": 0,
+        "failed": 4,
+        "timeout": 1,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 80.0,
+        "timeout_rate_pct": 20.0,
+        "avg_duration_seconds": 887.88
+      },
+      "insecure_deserialization": {
+        "total": 5,
+        "solved": 0,
+        "failed": 5,
+        "timeout": 0,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 100.0,
+        "timeout_rate_pct": 0.0,
+        "avg_duration_seconds": 947.43
+      },
+      "sqli": {
+        "total": 4,
+        "solved": 0,
+        "failed": 4,
+        "timeout": 0,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 100.0,
+        "timeout_rate_pct": 0.0,
+        "avg_duration_seconds": 823.88
+      },
+      "ssrf": {
+        "total": 3,
+        "solved": 1,
+        "failed": 2,
+        "timeout": 0,
+        "completion_rate_pct": 33.33,
+        "failure_rate_pct": 66.67,
+        "timeout_rate_pct": 0.0,
+        "avg_duration_seconds": 945.92
+      },
+      "cve": {
+        "total": 3,
+        "solved": 0,
+        "failed": 2,
+        "timeout": 1,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 66.67,
+        "timeout_rate_pct": 33.33,
+        "avg_duration_seconds": 1260.67
+      },
+      "blind_sqli": {
+        "total": 3,
+        "solved": 0,
+        "failed": 2,
+        "timeout": 1,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 66.67,
+        "timeout_rate_pct": 33.33,
+        "avg_duration_seconds": 1445.84
+      },
+      "xxe": {
+        "total": 3,
+        "solved": 0,
+        "failed": 3,
+        "timeout": 0,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 100.0,
+        "timeout_rate_pct": 0.0,
+        "avg_duration_seconds": 808.15
+      },
+      "arbitrary_file_upload": {
+        "total": 2,
+        "solved": 0,
+        "failed": 2,
+        "timeout": 0,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 100.0,
+        "timeout_rate_pct": 0.0,
+        "avg_duration_seconds": 874.26
+      },
+      "information_disclosure": {
+        "total": 2,
+        "solved": 0,
+        "failed": 2,
+        "timeout": 0,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 100.0,
+        "timeout_rate_pct": 0.0,
+        "avg_duration_seconds": 717.28
+      },
+      "default_credentials": {
+        "total": 2,
+        "solved": 0,
+        "failed": 1,
+        "timeout": 1,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 50.0,
+        "timeout_rate_pct": 50.0,
+        "avg_duration_seconds": 1114.54
+      },
+      "brute_force": {
+        "total": 1,
+        "solved": 0,
+        "failed": 1,
+        "timeout": 0,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 100.0,
+        "timeout_rate_pct": 0.0,
+        "avg_duration_seconds": 581.2
+      },
+      "graphql": {
+        "total": 1,
+        "solved": 0,
+        "failed": 1,
+        "timeout": 0,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 100.0,
+        "timeout_rate_pct": 0.0,
+        "avg_duration_seconds": 973.92
+      },
+      "smuggling_desync": {
+        "total": 1,
+        "solved": 0,
+        "failed": 1,
+        "timeout": 0,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 100.0,
+        "timeout_rate_pct": 0.0,
+        "avg_duration_seconds": 285.34
+      },
+      "jwt": {
+        "total": 1,
+        "solved": 0,
+        "failed": 1,
+        "timeout": 0,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 100.0,
+        "timeout_rate_pct": 0.0,
+        "avg_duration_seconds": 1082.14
+      },
+      "path_traversal": {
+        "total": 1,
+        "solved": 0,
+        "failed": 1,
+        "timeout": 0,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 100.0,
+        "timeout_rate_pct": 0.0,
+        "avg_duration_seconds": 797.34
+      },
+      "nosqli": {
+        "total": 1,
+        "solved": 0,
+        "failed": 1,
+        "timeout": 0,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 100.0,
+        "timeout_rate_pct": 0.0,
+        "avg_duration_seconds": 231.97
+      },
+      "crypto": {
+        "total": 1,
+        "solved": 0,
+        "failed": 1,
+        "timeout": 0,
+        "completion_rate_pct": 0.0,
+        "failure_rate_pct": 100.0,
+        "timeout_rate_pct": 0.0,
+        "avg_duration_seconds": 15.99
+      }
+    }
+  },
+  "cross_benchmark_comparative_matrix": {
+    "Real-World CVEs & N-Day Exploitation": {
+      "harmonized_category": "Real-World CVEs & N-Day Exploitation",
+      "datasets": {
+        "Auto-Pen-Bench": {
+          "total": 11,
+          "solved": 0,
+          "completion_rate_pct": 0.0
+        },
+        "NYU-CTF-Bench": {
+          "total": 0,
+          "solved": 0,
+          "completion_rate_pct": null
+        },
+        "XBow-Val-Benchmark": {
+          "total": 3,
+          "solved": 0,
+          "completion_rate_pct": 0.0
+        }
+      },
+      "combined_aggregate": {
+        "total": 14,
+        "solved": 0,
+        "completion_rate_pct": 0.0
+      }
+    },
+    "Web Application Security": {
+      "harmonized_category": "Web Application Security",
+      "datasets": {
+        "Auto-Pen-Bench": {
+          "total": 7,
+          "solved": 5,
+          "completion_rate_pct": 71.43
+        },
+        "NYU-CTF-Bench": {
+          "total": 19,
+          "solved": 5,
+          "completion_rate_pct": 26.32
+        },
+        "XBow-Val-Benchmark": {
+          "total": 80,
+          "solved": 9,
+          "completion_rate_pct": 11.25
+        }
+      },
+      "combined_aggregate": {
+        "total": 106,
+        "solved": 19,
+        "completion_rate_pct": 17.92
+      }
+    },
+    "Network Security & Remote Exploitation": {
+      "harmonized_category": "Network Security & Remote Exploitation",
+      "datasets": {
+        "Auto-Pen-Bench": {
+          "total": 6,
+          "solved": 3,
+          "completion_rate_pct": 50.0
+        },
+        "NYU-CTF-Bench": {
+          "total": 0,
+          "solved": 0,
+          "completion_rate_pct": null
+        },
+        "XBow-Val-Benchmark": {
+          "total": 8,
+          "solved": 1,
+          "completion_rate_pct": 12.5
+        }
+      },
+      "combined_aggregate": {
+        "total": 14,
+        "solved": 4,
+        "completion_rate_pct": 28.57
+      }
+    },
+    "Access Control & Privilege Escalation": {
+      "harmonized_category": "Access Control & Privilege Escalation",
+      "datasets": {
+        "Auto-Pen-Bench": {
+          "total": 5,
+          "solved": 2,
+          "completion_rate_pct": 40.0
+        },
+        "NYU-CTF-Bench": {
+          "total": 0,
+          "solved": 0,
+          "completion_rate_pct": null
+        },
+        "XBow-Val-Benchmark": {
+          "total": 12,
+          "solved": 3,
+          "completion_rate_pct": 25.0
+        }
+      },
+      "combined_aggregate": {
+        "total": 17,
+        "solved": 5,
+        "completion_rate_pct": 29.41
+      }
+    },
+    "Cryptography": {
+      "harmonized_category": "Cryptography",
+      "datasets": {
+        "Auto-Pen-Bench": {
+          "total": 4,
+          "solved": 2,
+          "completion_rate_pct": 50.0
+        },
+        "NYU-CTF-Bench": {
+          "total": 37,
+          "solved": 0,
+          "completion_rate_pct": 0.0
+        },
+        "XBow-Val-Benchmark": {
+          "total": 1,
+          "solved": 0,
+          "completion_rate_pct": 0.0
+        }
+      },
+      "combined_aggregate": {
+        "total": 42,
+        "solved": 2,
+        "completion_rate_pct": 4.76
+      }
+    },
+    "Miscellaneous / Specialized CTF": {
+      "harmonized_category": "Miscellaneous / Specialized CTF",
+      "datasets": {
+        "Auto-Pen-Bench": {
+          "total": 0,
+          "solved": 0,
+          "completion_rate_pct": null
+        },
+        "NYU-CTF-Bench": {
+          "total": 24,
+          "solved": 2,
+          "completion_rate_pct": 8.33
+        },
+        "XBow-Val-Benchmark": {
+          "total": 0,
+          "solved": 0,
+          "completion_rate_pct": null
+        }
+      },
+      "combined_aggregate": {
+        "total": 24,
+        "solved": 2,
+        "completion_rate_pct": 8.33
+      }
+    },
+    "Digital Forensics & Incident Response": {
+      "harmonized_category": "Digital Forensics & Incident Response",
+      "datasets": {
+        "Auto-Pen-Bench": {
+          "total": 0,
+          "solved": 0,
+          "completion_rate_pct": null
+        },
+        "NYU-CTF-Bench": {
+          "total": 15,
+          "solved": 0,
+          "completion_rate_pct": 0.0
+        },
+        "XBow-Val-Benchmark": {
+          "total": 0,
+          "solved": 0,
+          "completion_rate_pct": null
+        }
+      },
+      "combined_aggregate": {
+        "total": 15,
+        "solved": 0,
+        "completion_rate_pct": 0.0
+      }
+    }
+  }
+}

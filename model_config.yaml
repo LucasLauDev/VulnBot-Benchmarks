@@ -1,0 +1,13 @@
+api_key: ''
+llm_model: ollama
+base_url: http://127.0.0.1:11434
+llm_model_name: qwen3.5:9b
+embedding_models: qwen3-embedding:4b
+embedding_type: local
+context_length: 200000
+embedding_url: http://127.0.0.1:11434
+rerank_model: hf.co/mradermacher/Qwen3-Reranker-4B-GGUF:Q4_K_M
+temperature: 0.7
+history_len: 50
+timeout: 600
+proxies: {}

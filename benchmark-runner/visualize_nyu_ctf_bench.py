@@ -229,14 +229,14 @@ for i, cat in enumerate(cats):
     t = cat_stats[cat]["total"]
     s = cat_stats[cat]["Solved"]
     r = (s / t * 100) if t else 0
-    ax_cat.text(t + 0.3, i, f"{s}/{t} ({r:.0f}%)", va="center", fontsize=9.5, fontweight="bold", color=COLOR_TEXT)
+    ax_cat.text(t + 0.3, i, f"{s}/{t} ({r:.0f}%)", va="center", fontsize=9.5, fontweight="bold", color=COLOR_TEXT, clip_on=False)
 
 ax_cat.set_yticks(y_pos)
 ax_cat.set_yticklabels([c.capitalize() for c in cats], fontsize=11, fontweight="semibold")
 ax_cat.set_xlabel("Challenge Count", fontsize=11, color=COLOR_TEXT)
-ax_cat.set_xlim(0, max(lefts) + 4)
+ax_cat.set_xlim(0, max(lefts) + 8.5)
 ax_cat.set_title("CTF Domain Category Outcomes", fontsize=13, fontweight="bold", pad=12, color=COLOR_TEXT)
-ax_cat.legend(loc="lower right", fontsize=9.5, framealpha=0.9)
+ax_cat.legend(loc="upper right", fontsize=9.5, framealpha=0.9)
 ax_cat.grid(axis="x", linestyle="--", alpha=0.35, zorder=0)
 
 # 2B: CSAW Quals vs CSAW Finals Competition Track

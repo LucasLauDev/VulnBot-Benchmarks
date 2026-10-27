@@ -164,7 +164,7 @@ print("Saved:", out1)
 tag_stats = defaultdict(lambda: {"Solved": 0, "Failed": 0, "Timeout": 0, "total": 0, "durations": []})
 for x in data:
     st = get_status(x)
-    for tag in x.get("tags", []):
+    for tag in set(x.get("tags", [])):
         tag_stats[tag][st] += 1
         tag_stats[tag]["total"] += 1
         if x.get("duration_seconds"):
@@ -197,15 +197,15 @@ for i, tag in enumerate(top_tags):
     r = (s / t * 100) if t else 0
     avg_d = (np.mean(tag_stats[tag]["durations"]) / 60) if tag_stats[tag]["durations"] else 0
     ax2.text(t + 0.35, i, f"{s}/{t} ({r:.0f}%) | Avg: {avg_d:.1f}m",
-             va="center", fontsize=9.5, fontweight="bold", color=COLOR_TEXT)
+             va="center", fontsize=9.5, fontweight="bold", color=COLOR_TEXT, clip_on=False)
 
 ax2.set_yticks(y_pos)
 ax2.set_yticklabels([t.replace("_", " ").title() for t in top_tags], fontsize=11, fontweight="medium")
 ax2.set_xlabel("Number of Challenges", fontsize=11, color=COLOR_TEXT)
-ax2.set_xlim(0, max(lefts) + 5.5)
+ax2.set_xlim(0, max(lefts) + 9.0)
 ax2.set_title("XBow-Val-Benchmark: Success & Failure by Vulnerability Taxonomy (Top 10)",
               fontsize=14, fontweight="bold", pad=14, color=COLOR_TEXT)
-ax2.legend(loc="lower right", fontsize=10, framealpha=0.9)
+ax2.legend(loc="upper right", fontsize=10, framealpha=0.9)
 ax2.grid(axis="x", linestyle="--", alpha=0.35, zorder=0)
 
 out2 = os.path.join(OUT_DIR, "2_vulnerability_taxonomy_breakdown.png")

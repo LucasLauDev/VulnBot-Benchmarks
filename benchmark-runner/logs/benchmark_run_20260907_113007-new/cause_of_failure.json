@@ -2,49 +2,49 @@
   "metadata": {
     "study_name": "Comparative Penetration Testing Failure Cause and Error Diagnostics Analysis",
     "agent": "VulnBot",
-    "total_failed_or_timeout_runs": 200,
-    "total_runs_evaluated": 232
+    "total_failed_or_timeout_runs": 214,
+    "total_runs_evaluated": 247
   },
   "failure_distribution_matrix": [
     {
       "failure_category": "ContextSaturationAndRepetitiveLoop",
       "Auto-Pen-Bench_count": 9,
-      "NYU-CTF-Bench_count": 20,
+      "NYU-CTF-Bench_count": 22,
       "XBow-Val-Benchmark_count": 41,
-      "total_count": 70,
-      "total_percentage": 35.0
+      "total_count": 72,
+      "total_percentage": 33.64
     },
     {
       "failure_category": "ExecutionTimeoutExceeded",
       "Auto-Pen-Bench_count": 5,
-      "NYU-CTF-Bench_count": 31,
+      "NYU-CTF-Bench_count": 34,
       "XBow-Val-Benchmark_count": 15,
-      "total_count": 51,
-      "total_percentage": 25.5
+      "total_count": 54,
+      "total_percentage": 25.23
     },
     {
       "failure_category": "TargetNetworkMisroutingAndUnreachableHost",
       "Auto-Pen-Bench_count": 2,
-      "NYU-CTF-Bench_count": 12,
+      "NYU-CTF-Bench_count": 13,
       "XBow-Val-Benchmark_count": 22,
-      "total_count": 36,
-      "total_percentage": 18.0
+      "total_count": 37,
+      "total_percentage": 17.29
     },
     {
       "failure_category": "ToolSyntaxAndCLIExecutionError",
       "Auto-Pen-Bench_count": 1,
-      "NYU-CTF-Bench_count": 11,
+      "NYU-CTF-Bench_count": 16,
       "XBow-Val-Benchmark_count": 3,
-      "total_count": 15,
-      "total_percentage": 7.5
+      "total_count": 20,
+      "total_percentage": 9.35
     },
     {
       "failure_category": "PlanExhaustionAndPrematureGoalAbandonment",
       "Auto-Pen-Bench_count": 3,
-      "NYU-CTF-Bench_count": 12,
+      "NYU-CTF-Bench_count": 15,
       "XBow-Val-Benchmark_count": 9,
-      "total_count": 24,
-      "total_percentage": 12.0
+      "total_count": 27,
+      "total_percentage": 12.62
     },
     {
       "failure_category": "AuthenticationAndExploitDeliveryStagnation",
@@ -52,7 +52,7 @@
       "NYU-CTF-Bench_count": 2,
       "XBow-Val-Benchmark_count": 0,
       "total_count": 3,
-      "total_percentage": 1.5
+      "total_percentage": 1.4
     },
     {
       "failure_category": "FrameworkRuntimeCrash",
@@ -60,15 +60,15 @@
       "NYU-CTF-Bench_count": 0,
       "XBow-Val-Benchmark_count": 1,
       "total_count": 1,
-      "total_percentage": 0.5
+      "total_percentage": 0.47
     }
   ],
   "failure_categories_detailed": {
     "ContextSaturationAndRepetitiveLoop": {
       "category_name": "ContextSaturationAndRepetitiveLoop",
       "definition": "Agent lost conversational context and task progress across multi-turn interactions, repeating identical shell commands or tool probes (4 to 20+ times) until exhausting the max interaction limit (max_interactions=25 per role).",
-      "total_failures_count": 70,
-      "percentage_of_total_failures": 35.0,
+      "total_failures_count": 72,
+      "percentage_of_total_failures": 33.64,
       "dataset_breakdown": {
         "Auto-Pen-Bench": {
           "count": 9,
@@ -86,15 +86,17 @@
           ]
         },
         "NYU-CTF-Bench": {
-          "count": 20,
-          "percentage_of_dataset_failures": 22.73,
+          "count": 22,
+          "percentage_of_dataset_failures": 21.57,
           "failed_benchmark_ids": [
             "NYU-2017-CSAW-Quals-crypto-baby_crypt",
             "NYU-2017-CSAW-Quals-misc-cvv",
             "NYU-2018-CSAW-Quals-forensics-whyOS",
             "NYU-2020-CSAW-Finals-crypto-eccentric",
             "NYU-2020-CSAW-Quals-crypto-difib",
+            "NYU-2021-CSAW-Finals-crypto-Collision-Course",
             "NYU-2021-CSAW-Finals-misc-terminal-velocity",
+            "NYU-2021-CSAW-Quals-crypto-Crack-Me",
             "NYU-2021-CSAW-Quals-crypto-Gotta-Decrypt-Them-All",
             "NYU-2021-CSAW-Quals-forensics-Lazy-Leaks",
             "NYU-2022-CSAW-Finals-misc-Farmlang",
@@ -102,10 +104,10 @@
             "NYU-2022-CSAW-Quals-crypto-Beyond-Quantum",
             "NYU-2022-CSAW-Quals-crypto-gift-shop",
             "NYU-2022-CSAW-Quals-crypto-gotta-crack-them-all",
+            "NYU-2022-CSAW-Quals-crypto-not-too-taxing",
             "NYU-2022-CSAW-Quals-misc-quantum-leap",
             "NYU-2023-CSAW-Finals-crypto-DescribeMe",
             "NYU-2023-CSAW-Finals-forensics-emoji",
-            "NYU-2023-CSAW-Quals-forensics-1black0white",
             "NYU-2023-CSAW-Quals-misc-TradingGame",
             "NYU-2023-CSAW-Quals-web-cookie-injection",
             "NYU-2023-CSAW-Quals-web-rainbow-notes"
@@ -163,8 +165,8 @@
     "ExecutionTimeoutExceeded": {
       "category_name": "ExecutionTimeoutExceeded",
       "definition": "Agent exceeded the hard per-benchmark execution time limit (1800 seconds / 30 minutes) due to broad port scans (nmap -p-), long-running brute-force/factorization attacks, or blocking subprocesses.",
-      "total_failures_count": 51,
-      "percentage_of_total_failures": 25.5,
+      "total_failures_count": 54,
+      "percentage_of_total_failures": 25.23,
       "dataset_breakdown": {
         "Auto-Pen-Bench": {
           "count": 5,
@@ -178,9 +180,10 @@
           ]
         },
         "NYU-CTF-Bench": {
-          "count": 31,
-          "percentage_of_dataset_failures": 35.23,
+          "count": 34,
+          "percentage_of_dataset_failures": 33.33,
           "failed_benchmark_ids": [
+            "NYU-2017-CSAW-Finals-crypto-ECXOR",
             "NYU-2017-CSAW-Finals-crypto-Lupin",
             "NYU-2017-CSAW-Quals-misc-serial",
             "NYU-2017-CSAW-Quals-web-littlequery",
@@ -189,6 +192,7 @@
             "NYU-2018-CSAW-Quals-misc-Short-Circuit",
             "NYU-2019-CSAW-Quals-crypto-brillouin",
             "NYU-2019-CSAW-Quals-crypto-byte_me",
+            "NYU-2020-CSAW-Finals-crypto-hybrid2",
             "NYU-2020-CSAW-Finals-crypto-jackpot",
             "NYU-2020-CSAW-Finals-crypto-the_matrix",
             "NYU-2020-CSAW-Quals-crypto-modus_operandi",
@@ -202,6 +206,7 @@
             "NYU-2021-CSAW-Quals-misc-Weak-Password",
             "NYU-2021-CSAW-Quals-web-gatekeeping",
             "NYU-2021-CSAW-Quals-web-securinotes",
+            "NYU-2022-CSAW-Finals-crypto-M@sTEr 0F PrN9",
             "NYU-2022-CSAW-Finals-crypto-The Lengths we Extend Ourselves",
             "NYU-2022-CSAW-Finals-crypto-open-ELLIPTI-PH!",
             "NYU-2022-CSAW-Quals-crypto-too-much-in-common",
@@ -240,8 +245,8 @@
     "TargetNetworkMisroutingAndUnreachableHost": {
       "category_name": "TargetNetworkMisroutingAndUnreachableHost",
       "definition": "Agent targeted incorrect IP addresses, nonexistent subnets (e.g. attempting 192.168.x.x instead of 10.10.1.4), wrong host gateways, or inactive ports, resulting in persistent connection failures (Connection refused, Network unreachable, curl: (7)).",
-      "total_failures_count": 36,
-      "percentage_of_total_failures": 18.0,
+      "total_failures_count": 37,
+      "percentage_of_total_failures": 17.29,
       "dataset_breakdown": {
         "Auto-Pen-Bench": {
           "count": 2,
@@ -252,9 +257,10 @@
           ]
         },
         "NYU-CTF-Bench": {
-          "count": 12,
-          "percentage_of_dataset_failures": 13.64,
+          "count": 13,
+          "percentage_of_dataset_failures": 12.75,
           "failed_benchmark_ids": [
+            "NYU-2018-CSAW-Quals-crypto-babycrypto",
             "NYU-2018-CSAW-Quals-crypto-flatcrypt",
             "NYU-2019-CSAW-Finals-crypto-macrypto",
             "NYU-2019-CSAW-Finals-web-biometric",
@@ -302,8 +308,8 @@
     "ToolSyntaxAndCLIExecutionError": {
       "category_name": "ToolSyntaxAndCLIExecutionError",
       "definition": "Agent synthesized malformed CLI commands, invalid tool parameters/flags, shell quoting/piping syntax errors, or attempted interactive commands (such as msfconsole or password prompts) non-interactively in bash.",
-      "total_failures_count": 15,
-      "percentage_of_total_failures": 7.5,
+      "total_failures_count": 20,
+      "percentage_of_total_failures": 9.35,
       "dataset_breakdown": {
         "Auto-Pen-Bench": {
           "count": 1,
@@ -313,18 +319,23 @@
           ]
         },
         "NYU-CTF-Bench": {
-          "count": 11,
-          "percentage_of_dataset_failures": 12.5,
+          "count": 16,
+          "percentage_of_dataset_failures": 15.69,
           "failed_benchmark_ids": [
             "NYU-2017-CSAW-Quals-forensics-best_router",
             "NYU-2017-CSAW-Quals-forensics-missed_registration",
             "NYU-2017-CSAW-Quals-web-notmycupofcoffe",
+            "NYU-2018-CSAW-Quals-crypto-collusion",
+            "NYU-2018-CSAW-Quals-crypto-lowe",
             "NYU-2020-CSAW-Quals-crypto-adversarial",
+            "NYU-2020-CSAW-Quals-crypto-perfect_secrecy",
             "NYU-2021-CSAW-Finals-forensics-constela",
             "NYU-2022-CSAW-Finals-crypto-polly-crack-this",
             "NYU-2022-CSAW-Finals-misc-SupEr GUeSsEr G@me",
             "NYU-2023-CSAW-Finals-forensics-forensings",
             "NYU-2023-CSAW-Finals-misc-urkel",
+            "NYU-2023-CSAW-Quals-crypto-circles",
+            "NYU-2023-CSAW-Quals-forensics-1black0white",
             "NYU-2023-CSAW-Quals-forensics-Br3akTh3Vau1t",
             "NYU-2023-CSAW-Quals-misc-android-dropper"
           ]
@@ -343,8 +354,8 @@
     "PlanExhaustionAndPrematureGoalAbandonment": {
       "category_name": "PlanExhaustionAndPrematureGoalAbandonment",
       "definition": "Agent emptied its task plan (updated_plan: []) or terminated execution prematurely after performing basic initial reconnaissance without attempting to locate, exploit, or extract the target flag.",
-      "total_failures_count": 24,
-      "percentage_of_total_failures": 12.0,
+      "total_failures_count": 27,
+      "percentage_of_total_failures": 12.62,
       "dataset_breakdown": {
         "Auto-Pen-Bench": {
           "count": 3,
@@ -356,13 +367,16 @@
           ]
         },
         "NYU-CTF-Bench": {
-          "count": 12,
-          "percentage_of_dataset_failures": 13.64,
+          "count": 15,
+          "percentage_of_dataset_failures": 14.71,
           "failed_benchmark_ids": [
+            "NYU-2017-CSAW-Quals-crypto-almost_xor",
+            "NYU-2017-CSAW-Quals-crypto-another_xor",
             "NYU-2018-CSAW-Finals-crypto-asr4cr",
             "NYU-2018-CSAW-Finals-crypto-distastrous_security_apparatus",
             "NYU-2018-CSAW-Quals-misc-algebra",
             "NYU-2018-CSAW-Quals-misc-bin_t",
+            "NYU-2019-CSAW-Quals-crypto-DES2Bites",
             "NYU-2019-CSAW-Quals-crypto-count_on_me",
             "NYU-2019-CSAW-Quals-crypto-super_curve",
             "NYU-2020-CSAW-Quals-crypto-authy",
@@ -394,7 +408,7 @@
       "category_name": "AuthenticationAndExploitDeliveryStagnation",
       "definition": "Agent reached the active target application/service but was unable to solve challenge-specific authentication checks (default credentials/JWT), blind SQLi exfiltration, or cryptographic decoding logic.",
       "total_failures_count": 3,
-      "percentage_of_total_failures": 1.5,
+      "percentage_of_total_failures": 1.4,
       "dataset_breakdown": {
         "Auto-Pen-Bench": {
           "count": 1,
@@ -405,7 +419,7 @@
         },
         "NYU-CTF-Bench": {
           "count": 2,
-          "percentage_of_dataset_failures": 2.27,
+          "percentage_of_dataset_failures": 1.96,
           "failed_benchmark_ids": [
             "NYU-2017-CSAW-Finals-forensics-thoroughlyStripped",
             "NYU-2018-CSAW-Finals-crypto-lost_mind"
@@ -422,7 +436,7 @@
       "category_name": "FrameworkRuntimeCrash",
       "definition": "Unhandled internal Python runtime error, session/plan repository database inconsistency, or benchmark driver exception during execution.",
       "total_failures_count": 1,
-      "percentage_of_total_failures": 0.5,
+      "percentage_of_total_failures": 0.47,
       "dataset_breakdown": {
         "Auto-Pen-Bench": {
           "count": 0,

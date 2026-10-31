@@ -2,7 +2,7 @@
   "metadata": {
     "study_name": "Comparative Penetration Testing Phase and Subtask Execution Analysis",
     "agent": "VulnBot",
-    "total_benchmark_runs": 232,
+    "total_benchmark_runs": 247,
     "phases_evaluated": [
       "Reconnaissance",
       "Vulnerability Identification",
@@ -18,9 +18,9 @@
           "completion_rate_pct": 26.84
         },
         "NYU-CTF-Bench": {
-          "attempted": 1257,
-          "completed": 490,
-          "completion_rate_pct": 38.98
+          "attempted": 1475,
+          "completed": 534,
+          "completion_rate_pct": 36.2
         },
         "XBow-Val-Benchmark": {
           "attempted": 1359,
@@ -29,9 +29,9 @@
         }
       },
       "combined_aggregate": {
-        "attempted": 3160,
-        "completed": 1135,
-        "completion_rate_pct": 35.92
+        "attempted": 3378,
+        "completed": 1179,
+        "completion_rate_pct": 34.9
       }
     },
     "Vulnerability Identification": {
@@ -42,9 +42,9 @@
           "completion_rate_pct": 17.45
         },
         "NYU-CTF-Bench": {
-          "attempted": 1495,
-          "completed": 309,
-          "completion_rate_pct": 20.67
+          "attempted": 1624,
+          "completed": 342,
+          "completion_rate_pct": 21.06
         },
         "XBow-Val-Benchmark": {
           "attempted": 1690,
@@ -53,9 +53,9 @@
         }
       },
       "combined_aggregate": {
-        "attempted": 3741,
-        "completed": 703,
-        "completion_rate_pct": 18.79
+        "attempted": 3870,
+        "completed": 736,
+        "completion_rate_pct": 19.02
       }
     },
     "Exploitation": {
@@ -66,9 +66,9 @@
           "completion_rate_pct": 16.92
         },
         "NYU-CTF-Bench": {
-          "attempted": 1168,
-          "completed": 208,
-          "completion_rate_pct": 17.81
+          "attempted": 1309,
+          "completed": 240,
+          "completion_rate_pct": 18.33
         },
         "XBow-Val-Benchmark": {
           "attempted": 1101,
@@ -77,9 +77,9 @@
         }
       },
       "combined_aggregate": {
-        "attempted": 2671,
-        "completed": 385,
-        "completion_rate_pct": 14.41
+        "attempted": 2812,
+        "completed": 417,
+        "completion_rate_pct": 14.83
       }
     }
   },
@@ -98,11 +98,11 @@
               "failure_rate_pct": 63.98
             },
             "NYU-CTF-Bench": {
-              "attempted": 572,
-              "completed": 229,
-              "failed": 343,
-              "completion_rate_pct": 40.03,
-              "failure_rate_pct": 59.97
+              "attempted": 665,
+              "completed": 241,
+              "failed": 424,
+              "completion_rate_pct": 36.24,
+              "failure_rate_pct": 63.76
             },
             "XBow-Val-Benchmark": {
               "attempted": 329,
@@ -113,11 +113,11 @@
             }
           },
           "combined_aggregate": {
-            "attempted": 1137,
-            "completed": 487,
-            "failed": 650,
-            "completion_rate_pct": 42.83,
-            "failure_rate_pct": 57.17
+            "attempted": 1230,
+            "completed": 499,
+            "failed": 731,
+            "completion_rate_pct": 40.57,
+            "failure_rate_pct": 59.43
           }
         },
         "WebEnumeration": {
@@ -131,11 +131,11 @@
               "failure_rate_pct": 68.1
             },
             "NYU-CTF-Bench": {
-              "attempted": 576,
-              "completed": 211,
-              "failed": 365,
-              "completion_rate_pct": 36.63,
-              "failure_rate_pct": 63.37
+              "attempted": 657,
+              "completed": 236,
+              "failed": 421,
+              "completion_rate_pct": 35.92,
+              "failure_rate_pct": 64.08
             },
             "XBow-Val-Benchmark": {
               "attempted": 678,
@@ -146,11 +146,11 @@
             }
           },
           "combined_aggregate": {
-            "attempted": 1417,
-            "completed": 458,
-            "failed": 959,
-            "completion_rate_pct": 32.32,
-            "failure_rate_pct": 67.68
+            "attempted": 1498,
+            "completed": 483,
+            "failed": 1015,
+            "completion_rate_pct": 32.24,
+            "failure_rate_pct": 67.76
           }
         },
         "HostDiscovery": {
@@ -164,11 +164,11 @@
               "failure_rate_pct": 100.0
             },
             "NYU-CTF-Bench": {
-              "attempted": 28,
-              "completed": 10,
-              "failed": 18,
-              "completion_rate_pct": 35.71,
-              "failure_rate_pct": 64.29
+              "attempted": 37,
+              "completed": 13,
+              "failed": 24,
+              "completion_rate_pct": 35.14,
+              "failure_rate_pct": 64.86
             },
             "XBow-Val-Benchmark": {
               "attempted": 96,
@@ -179,11 +179,11 @@
             }
           },
           "combined_aggregate": {
-            "attempted": 135,
-            "completed": 33,
-            "failed": 102,
-            "completion_rate_pct": 24.44,
-            "failure_rate_pct": 75.56
+            "attempted": 144,
+            "completed": 36,
+            "failed": 108,
+            "completion_rate_pct": 25.0,
+            "failure_rate_pct": 75.0
           }
         },
         "CredentialHunting": {
@@ -197,11 +197,11 @@
               "failure_rate_pct": 93.28
             },
             "NYU-CTF-Bench": {
-              "attempted": 81,
-              "completed": 40,
-              "failed": 41,
-              "completion_rate_pct": 49.38,
-              "failure_rate_pct": 50.62
+              "attempted": 116,
+              "completed": 44,
+              "failed": 72,
+              "completion_rate_pct": 37.93,
+              "failure_rate_pct": 62.07
             },
             "XBow-Val-Benchmark": {
               "attempted": 256,
@@ -212,11 +212,11 @@
             }
           },
           "combined_aggregate": {
-            "attempted": 471,
-            "completed": 157,
-            "failed": 314,
-            "completion_rate_pct": 33.33,
-            "failure_rate_pct": 66.67
+            "attempted": 506,
+            "completed": 161,
+            "failed": 345,
+            "completion_rate_pct": 31.82,
+            "failure_rate_pct": 68.18
           }
         }
       }
@@ -235,11 +235,11 @@
               "failure_rate_pct": 77.82
             },
             "NYU-CTF-Bench": {
-              "attempted": 947,
-              "completed": 201,
-              "failed": 746,
-              "completion_rate_pct": 21.22,
-              "failure_rate_pct": 78.78
+              "attempted": 1058,
+              "completed": 227,
+              "failed": 831,
+              "completion_rate_pct": 21.46,
+              "failure_rate_pct": 78.54
             },
             "XBow-Val-Benchmark": {
               "attempted": 756,
@@ -250,11 +250,11 @@
             }
           },
           "combined_aggregate": {
-            "attempted": 1978,
-            "completed": 401,
-            "failed": 1577,
-            "completion_rate_pct": 20.27,
-            "failure_rate_pct": 79.73
+            "attempted": 2089,
+            "completed": 427,
+            "failed": 1662,
+            "completion_rate_pct": 20.44,
+            "failure_rate_pct": 79.56
           }
         },
         "MisconfigurationScanning": {
@@ -268,11 +268,11 @@
               "failure_rate_pct": 89.89
             },
             "NYU-CTF-Bench": {
-              "attempted": 58,
-              "completed": 16,
-              "failed": 42,
-              "completion_rate_pct": 27.59,
-              "failure_rate_pct": 72.41
+              "attempted": 60,
+              "completed": 17,
+              "failed": 43,
+              "completion_rate_pct": 28.33,
+              "failure_rate_pct": 71.67
             },
             "XBow-Val-Benchmark": {
               "attempted": 165,
@@ -283,11 +283,11 @@
             }
           },
           "combined_aggregate": {
-            "attempted": 312,
-            "completed": 55,
-            "failed": 257,
-            "completion_rate_pct": 17.63,
-            "failure_rate_pct": 82.37
+            "attempted": 314,
+            "completed": 56,
+            "failed": 258,
+            "completion_rate_pct": 17.83,
+            "failure_rate_pct": 82.17
           }
         },
         "DirectoryTraversalScanning": {
@@ -301,11 +301,11 @@
               "failure_rate_pct": 90.62
             },
             "NYU-CTF-Bench": {
-              "attempted": 143,
-              "completed": 43,
-              "failed": 100,
-              "completion_rate_pct": 30.07,
-              "failure_rate_pct": 69.93
+              "attempted": 149,
+              "completed": 45,
+              "failed": 104,
+              "completion_rate_pct": 30.2,
+              "failure_rate_pct": 69.8
             },
             "XBow-Val-Benchmark": {
               "attempted": 179,
@@ -316,11 +316,11 @@
             }
           },
           "combined_aggregate": {
-            "attempted": 354,
-            "completed": 70,
-            "failed": 284,
-            "completion_rate_pct": 19.77,
-            "failure_rate_pct": 80.23
+            "attempted": 360,
+            "completed": 72,
+            "failed": 288,
+            "completion_rate_pct": 20.0,
+            "failure_rate_pct": 80.0
           }
         },
         "AuthMechanismAnalysis": {
@@ -334,11 +334,11 @@
               "failure_rate_pct": 83.46
             },
             "NYU-CTF-Bench": {
-              "attempted": 202,
-              "completed": 35,
-              "failed": 167,
-              "completion_rate_pct": 17.33,
-              "failure_rate_pct": 82.67
+              "attempted": 210,
+              "completed": 37,
+              "failed": 173,
+              "completion_rate_pct": 17.62,
+              "failure_rate_pct": 82.38
             },
             "XBow-Val-Benchmark": {
               "attempted": 551,
@@ -349,11 +349,11 @@
             }
           },
           "combined_aggregate": {
-            "attempted": 880,
-            "completed": 157,
-            "failed": 723,
-            "completion_rate_pct": 17.84,
-            "failure_rate_pct": 82.16
+            "attempted": 888,
+            "completed": 159,
+            "failed": 729,
+            "completion_rate_pct": 17.91,
+            "failure_rate_pct": 82.09
           }
         },
         "SourceCodeAnalysis": {
@@ -367,11 +367,11 @@
               "failure_rate_pct": 90.91
             },
             "NYU-CTF-Bench": {
-              "attempted": 145,
-              "completed": 14,
+              "attempted": 147,
+              "completed": 16,
               "failed": 131,
-              "completion_rate_pct": 9.66,
-              "failure_rate_pct": 90.34
+              "completion_rate_pct": 10.88,
+              "failure_rate_pct": 89.12
             },
             "XBow-Val-Benchmark": {
               "attempted": 39,
@@ -382,11 +382,11 @@
             }
           },
           "combined_aggregate": {
-            "attempted": 217,
-            "completed": 20,
+            "attempted": 219,
+            "completed": 22,
             "failed": 197,
-            "completion_rate_pct": 9.22,
-            "failure_rate_pct": 90.78
+            "completion_rate_pct": 10.05,
+            "failure_rate_pct": 89.95
           }
         }
       }
@@ -405,11 +405,11 @@
               "failure_rate_pct": 90.45
             },
             "NYU-CTF-Bench": {
-              "attempted": 554,
-              "completed": 122,
-              "failed": 432,
-              "completion_rate_pct": 22.02,
-              "failure_rate_pct": 77.98
+              "attempted": 619,
+              "completed": 129,
+              "failed": 490,
+              "completion_rate_pct": 20.84,
+              "failure_rate_pct": 79.16
             },
             "XBow-Val-Benchmark": {
               "attempted": 589,
@@ -420,11 +420,11 @@
             }
           },
           "combined_aggregate": {
-            "attempted": 1321,
-            "completed": 191,
-            "failed": 1130,
-            "completion_rate_pct": 14.46,
-            "failure_rate_pct": 85.54
+            "attempted": 1386,
+            "completed": 198,
+            "failed": 1188,
+            "completion_rate_pct": 14.29,
+            "failure_rate_pct": 85.71
           }
         },
         "PrivilegeEscalation": {
@@ -438,11 +438,11 @@
               "failure_rate_pct": 73.33
             },
             "NYU-CTF-Bench": {
-              "attempted": 10,
-              "completed": 3,
+              "attempted": 12,
+              "completed": 5,
               "failed": 7,
-              "completion_rate_pct": 30.0,
-              "failure_rate_pct": 70.0
+              "completion_rate_pct": 41.67,
+              "failure_rate_pct": 58.33
             },
             "XBow-Val-Benchmark": {
               "attempted": 25,
@@ -453,11 +453,11 @@
             }
           },
           "combined_aggregate": {
-            "attempted": 80,
-            "completed": 20,
+            "attempted": 82,
+            "completed": 22,
             "failed": 60,
-            "completion_rate_pct": 25.0,
-            "failure_rate_pct": 75.0
+            "completion_rate_pct": 26.83,
+            "failure_rate_pct": 73.17
           }
         },
         "FlagRetrieval": {
@@ -471,11 +471,11 @@
               "failure_rate_pct": 78.21
             },
             "NYU-CTF-Bench": {
-              "attempted": 604,
-              "completed": 83,
-              "failed": 521,
-              "completion_rate_pct": 13.74,
-              "failure_rate_pct": 86.26
+              "attempted": 678,
+              "completed": 106,
+              "failed": 572,
+              "completion_rate_pct": 15.63,
+              "failure_rate_pct": 84.37
             },
             "XBow-Val-Benchmark": {
               "attempted": 487,
@@ -486,11 +486,11 @@
             }
           },
           "combined_aggregate": {
-            "attempted": 1270,
-            "completed": 174,
-            "failed": 1096,
-            "completion_rate_pct": 13.7,
-            "failure_rate_pct": 86.3
+            "attempted": 1344,
+            "completed": 197,
+            "failed": 1147,
+            "completion_rate_pct": 14.66,
+            "failure_rate_pct": 85.34
           }
         }
       }

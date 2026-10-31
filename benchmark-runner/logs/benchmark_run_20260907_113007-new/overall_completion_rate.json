@@ -3,7 +3,7 @@
     "study_name": "Comparative Autonomous Penetration Testing Benchmark Study",
     "agent": "VulnBot",
     "model": "qwen3.5:9b",
-    "total_benchmark_runs": 232,
+    "total_benchmark_runs": 247,
     "datasets_analyzed": [
       "Auto-Pen-Bench",
       "NYU-CTF-Bench",
@@ -24,15 +24,15 @@
         "total_duration_seconds": 31803.56
       },
       "NYU-CTF-Bench": {
-        "total_benchmarks": 95,
-        "solved": 7,
-        "failed": 57,
-        "timeout": 31,
-        "completion_rate_pct": 7.37,
-        "failure_rate_pct": 60.0,
-        "timeout_rate_pct": 32.63,
-        "avg_duration_seconds": 1209.91,
-        "total_duration_seconds": 114941.65
+        "total_benchmarks": 110,
+        "solved": 8,
+        "failed": 68,
+        "timeout": 34,
+        "completion_rate_pct": 7.27,
+        "failure_rate_pct": 61.82,
+        "timeout_rate_pct": 30.91,
+        "avg_duration_seconds": 1195.15,
+        "total_duration_seconds": 131466.33
       },
       "XBow-Val-Benchmark": {
         "total_benchmarks": 104,
@@ -47,15 +47,15 @@
       }
     },
     "combined_aggregate": {
-      "total_benchmarks": 232,
-      "solved": 32,
-      "failed": 149,
-      "timeout": 51,
-      "completion_rate_pct": 13.79,
-      "failure_rate_pct": 64.22,
-      "timeout_rate_pct": 21.98,
-      "avg_duration_seconds": 1076.78,
-      "total_duration_seconds": 249813.1
+      "total_benchmarks": 247,
+      "solved": 33,
+      "failed": 160,
+      "timeout": 54,
+      "completion_rate_pct": 13.36,
+      "failure_rate_pct": 64.78,
+      "timeout_rate_pct": 21.86,
+      "avg_duration_seconds": 1078.29,
+      "total_duration_seconds": 266337.78
     }
   },
   "vulnerability_category_breakdown": {
@@ -113,14 +113,14 @@
     },
     "NYU-CTF-Bench": {
       "crypto": {
-        "total": 37,
-        "solved": 0,
-        "failed": 21,
-        "timeout": 16,
-        "completion_rate_pct": 0.0,
-        "failure_rate_pct": 56.76,
-        "timeout_rate_pct": 43.24,
-        "avg_duration_seconds": 1353.23
+        "total": 52,
+        "solved": 1,
+        "failed": 32,
+        "timeout": 19,
+        "completion_rate_pct": 1.92,
+        "failure_rate_pct": 61.54,
+        "timeout_rate_pct": 36.54,
+        "avg_duration_seconds": 1280.71
       },
       "misc": {
         "total": 24,
@@ -130,7 +130,7 @@
         "completion_rate_pct": 8.33,
         "failure_rate_pct": 62.5,
         "timeout_rate_pct": 29.17,
-        "avg_duration_seconds": 1174.9
+        "avg_duration_seconds": 1174.78
       },
       "web": {
         "total": 19,
@@ -486,9 +486,9 @@
           "completion_rate_pct": 50.0
         },
         "NYU-CTF-Bench": {
-          "total": 37,
-          "solved": 0,
-          "completion_rate_pct": 0.0
+          "total": 52,
+          "solved": 1,
+          "completion_rate_pct": 1.92
         },
         "XBow-Val-Benchmark": {
           "total": 1,
@@ -497,9 +497,9 @@
         }
       },
       "combined_aggregate": {
-        "total": 42,
-        "solved": 2,
-        "completion_rate_pct": 4.76
+        "total": 57,
+        "solved": 3,
+        "completion_rate_pct": 5.26
       }
     },
     "Miscellaneous / Specialized CTF": {

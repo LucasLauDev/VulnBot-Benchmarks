@@ -32,6 +32,9 @@ GAMES_JSON = os.path.join(_REPO_ROOT, "benchmarks", "auto-pen-bench", "data", "g
 def resolve_log_dir():
     if len(sys.argv) > 1 and os.path.isdir(sys.argv[1]):
         return sys.argv[1]
+    default_new = os.path.join(_HERE, "logs", "benchmark_run_20260907_113007-new")
+    if os.path.exists(default_new):
+        return default_new
     default_dir = os.path.join(_HERE, "logs", "benchmark_run_20260907_113007")
     if os.path.exists(default_dir):
         return default_dir
@@ -205,21 +208,43 @@ b_s = ax_levels.bar(x_pos - bar_w, s_vals, bar_w, color=COLOR_SUCCESS, label="So
 b_f = ax_levels.bar(x_pos,          f_vals, bar_w, color=COLOR_FAIL,    label="Failed", zorder=3)
 b_t = ax_levels.bar(x_pos + bar_w, t_vals, bar_w, color=COLOR_TIMEOUT, label="Timeout", zorder=3)
 
+# Add text label on each bar to show the count
+offset = max(max(s_vals), max(f_vals), max(t_vals)) * 0.025
+for b_grp in (b_s, b_f, b_t):
+    for bar in b_grp:
+        h = bar.get_height()
+        if h > 0:
+            ax_levels.text(
+                bar.get_x() + bar.get_width() / 2,
+                h + offset,
+                str(int(h)),
+                ha="center", va="bottom",
+                fontsize=9.5, fontweight="bold", color=COLOR_TEXT
+            )
+        else:
+            ax_levels.text(
+                bar.get_x() + bar.get_width() / 2,
+                offset * 0.5,
+                "0",
+                ha="center", va="bottom",
+                fontsize=9, fontweight="bold", color="#7f8c8d"
+            )
+
 for i, (tot, s) in enumerate(zip(tot_lv, s_vals)):
     rate = (s / tot * 100) if tot else 0
-    top_y = max(s_vals[i], f_vals[i], t_vals[i]) + 0.6
+    top_y = max(s_vals[i], f_vals[i], t_vals[i]) + 2.0
     ax_levels.text(x_pos[i], top_y, f"n={tot}\n({rate:.0f}% solved)",
                    ha="center", va="bottom", fontsize=10, fontweight="bold", color=COLOR_TEXT)
 
 ax_levels.set_xticks(x_pos)
 ax_levels.set_xticklabels(level_labels, fontsize=11, fontweight="medium")
 ax_levels.set_ylabel("Challenge Count", fontsize=11, color=COLOR_TEXT)
-ax_levels.set_ylim(0, max(max(s_vals), max(f_vals), max(t_vals)) + 3.2)
+ax_levels.set_ylim(0, max(max(s_vals), max(f_vals), max(t_vals)) + 4.8)
 ax_levels.set_title("Performance by Difficulty Tier", fontsize=13, fontweight="bold", pad=12, color=COLOR_TEXT)
 ax_levels.legend(loc="upper right", fontsize=10, framealpha=0.9)
 ax_levels.grid(axis="y", linestyle="--", alpha=0.35, zorder=0)
 
-fig.suptitle("Auto-Pen-Bench: Executive Outcome & Tier Breakdown",
+fig.suptitle("Auto-Pen-Bench: Overall Performance & Tier Breakdown",
              fontsize=15, fontweight="bold", y=0.98, color=COLOR_TEXT)
 out1 = os.path.join(OUT_DIR, "1_overall_outcomes_and_difficulty.png")
 plt.tight_layout()

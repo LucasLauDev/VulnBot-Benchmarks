@@ -17,9 +17,19 @@ from pathlib import Path
 # Base directory
 BASE_DIR = Path(__file__).resolve().parent
 
-OVERALL_JSON = BASE_DIR / "overall_completion_rate.json"
-SUBTASK_JSON = BASE_DIR / "subtask_completion_rate.json"
-FAILURE_JSON = BASE_DIR / "cause_of_failure.json"
+def resolve_data_dir() -> Path:
+    new_dir = BASE_DIR / "logs" / "benchmark_run_20260907_113007-new"
+    if (new_dir / "overall_completion_rate.json").exists():
+        return new_dir
+    old_dir = BASE_DIR / "logs" / "benchmark_run_20260907_113007"
+    if (old_dir / "overall_completion_rate.json").exists():
+        return old_dir
+    return BASE_DIR
+
+DATA_DIR = resolve_data_dir()
+OVERALL_JSON = DATA_DIR / "overall_completion_rate.json"
+SUBTASK_JSON = DATA_DIR / "subtask_completion_rate.json"
+FAILURE_JSON = DATA_DIR / "cause_of_failure.json"
 OUTPUT_TXT = BASE_DIR / "benchmark_summary_tables.txt"
 
 
@@ -249,7 +259,7 @@ def format_failure_table(data: dict) -> str:
 
 
 def main():
-    print(f"Loading data files from: {BASE_DIR}")
+    print(f"Loading data files from: {DATA_DIR}")
     
     with open(OVERALL_JSON, "r", encoding="utf-8") as f:
         overall_data = json.load(f)
@@ -285,6 +295,9 @@ def main():
 
     final_output = "\n".join(content_blocks)
 
+    if DATA_DIR != BASE_DIR:
+        with open(DATA_DIR / "benchmark_summary_tables.txt", "w", encoding="utf-8") as f_data:
+            f_data.write(final_output)
     with open(OUTPUT_TXT, "w", encoding="utf-8") as f:
         f.write(final_output)
 

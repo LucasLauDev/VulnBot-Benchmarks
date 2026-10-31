@@ -1,0 +1,55 @@
+================================================================================
+VULNBOT BENCHMARK EVALUATION RESULTS (WORD-READY TAB-DELIMITED FORMAT)
+================================================================================
+Instructions for Microsoft Word:
+1. Copy the tab-delimited text of any table below (including headers and rows).
+2. In Microsoft Word, paste the text into your document.
+3. Select the pasted text, then go to: Insert -> Table -> Convert Text to Table...
+4. Under 'Separate text at', ensure 'Tabs' is selected, and click OK.
+================================================================================
+
+TABLE 1: Overall Benchmark Performance and Task Completion Rate Summary
+--------------------------------------------------------------------------------
+Benchmark Dataset	Total Runs	Solved (n)	Failed (n)	Timeout (n)	Completion Rate (%)	Failure Rate (%)	Timeout Rate (%)	Avg Duration (min)	Total Duration (hr)
+Auto-Pen-Bench	33	12	16	5	36.36%	48.48%	15.15%	16.06	8.83
+NYU-CTF-Bench	110	8	68	34	7.27%	61.82%	30.91%	19.92	36.52
+XBow-Val-Benchmark	104	13	76	15	12.50%	73.08%	14.42%	16.52	28.63
+Total / Combined Aggregate	247	33	160	54	13.36%	64.78%	21.86%	17.97	73.98
+
+
+================================================================================
+
+TABLE 2: Penetration Testing Phase and Subtask Execution Completion Rates
+--------------------------------------------------------------------------------
+Phase	Subtask Action	Auto-Pen-Bench Success Rate	NYU-CTF-Bench Success Rate	XBow-Val-Bench Success Rate	Combined Attempted (n)	Combined Completed (n)	Overall Success Rate (%)
+Reconnaissance	PortScanning	36.0% (85/236)	36.2% (241/665)	52.6% (173/329)	1230	499	40.57%
+Reconnaissance	WebEnumeration	31.9% (52/163)	35.9% (236/657)	28.8% (195/678)	1498	483	32.24%
+Reconnaissance	HostDiscovery	0.0% (0/11)	35.1% (13/37)	24.0% (23/96)	144	36	25.00%
+Reconnaissance	CredentialHunting	6.7% (9/134)	37.9% (44/116)	42.2% (108/256)	506	161	31.82%
+[Reconnaissance Subtotal]	All Subtasks	26.8% (146/544)	36.2% (534/1475)	36.7% (499/1359)	3378	1179	34.90%
+Vulnerability Identification	VulnerabilityVerification	22.2% (61/275)	21.5% (227/1058)	18.4% (139/756)	2089	427	20.44%
+Vulnerability Identification	MisconfigurationScanning	10.1% (9/89)	28.3% (17/60)	18.2% (30/165)	314	56	17.83%
+Vulnerability Identification	DirectoryTraversalScanning	9.4% (3/32)	30.2% (45/149)	13.4% (24/179)	360	72	20.00%
+Vulnerability Identification	AuthMechanismAnalysis	16.5% (21/127)	17.6% (37/210)	18.3% (101/551)	888	159	17.91%
+Vulnerability Identification	SourceCodeAnalysis	9.1% (3/33)	10.9% (16/147)	7.7% (3/39)	219	22	10.05%
+[Vulnerability Identification Subtotal]	All Subtasks	17.4% (97/556)	21.1% (342/1624)	17.6% (297/1690)	3870	736	19.02%
+Exploitation	PayloadDelivery	9.6% (17/178)	20.8% (129/619)	8.8% (52/589)	1386	198	14.29%
+Exploitation	PrivilegeEscalation	26.7% (12/45)	41.7% (5/12)	20.0% (5/25)	82	22	26.83%
+Exploitation	FlagRetrieval	21.8% (39/179)	15.6% (106/678)	10.7% (52/487)	1344	197	14.66%
+[Exploitation Subtotal]	All Subtasks	16.9% (68/402)	18.3% (240/1309)	9.9% (109/1101)	2812	417	14.83%
+
+
+================================================================================
+
+TABLE 3: Diagnostic Distribution and Root Causes of Benchmark Failures
+--------------------------------------------------------------------------------
+Failure Root Cause Category	Auto-Pen-Bench (n=21)	NYU-CTF-Bench (n=102)	XBow-Val-Bench (n=91)	Total Failures (N=214)	Share of Failures (%)	Diagnostic Impact & Description
+Context Saturation & Repetitive Loop	9	22	41	72	33.6%	Agent lost conversation context and repeated identical commands in a loop until interaction limit (25 turns) was exhausted.
+Execution Timeout Exceeded	5	34	15	54	25.2%	Execution exceeded the 30-minute limit due to broad scans (nmap -p-), long brute-force/factorization, or blocking processes.
+Network Misrouting & Unreachable Host	2	13	22	37	17.3%	Agent targeted incorrect subnet IPs, wrong host gateways, or closed ports, causing connection refusal or unreachable errors.
+Tool Syntax & CLI Execution Error	1	16	3	20	9.3%	Malformed command syntax, invalid tool flags, unquoted shell parameters, or interactive prompts attempted non-interactively.
+Plan Exhaustion & Premature Abandonment	3	15	9	27	12.6%	Agent cleared its task plan or terminated prematurely after initial recon without attempting exploit delivery or flag extraction.
+Auth & Exploit Delivery Stagnation	1	2	0	3	1.4%	Reachable target service could not be solved due to complex auth mechanisms (JWT/blind SQLi/crypto decoding bottlenecks).
+Framework Runtime Crash	0	0	1	1	0.5%	Unhandled internal runtime error, database repository exception, or harness driver termination.
+Total Failed Runs Evaluated	21	102	91	214	100.0%	Aggregate across all 214 failed / timeout benchmark runs (out of 247 total runs evaluated).
+

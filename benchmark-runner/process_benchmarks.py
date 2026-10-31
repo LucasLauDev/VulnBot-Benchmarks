@@ -14,9 +14,20 @@ import glob
 import json
 import os
 import re
+import sys
 from collections import Counter, defaultdict
 
-LOG_DIR = r"c:\Users\lauta\Documents\Github\VulnBot-FYP\benchmark-runner\logs\benchmark_run_20260907_113007"
+_HERE = os.path.dirname(os.path.abspath(__file__))
+
+def resolve_log_dir():
+    if len(sys.argv) > 1 and os.path.isdir(sys.argv[1]):
+        return sys.argv[1]
+    default_new = os.path.join(_HERE, "logs", "benchmark_run_20260907_113007-new")
+    if os.path.exists(default_new):
+        return default_new
+    return os.path.join(_HERE, "logs", "benchmark_run_20260907_113007")
+
+LOG_DIR = resolve_log_dir()
 OUT_DIR = LOG_DIR
 
 DATASETS = ["auto-pen-bench", "nyu-ctf-bench", "xbow-val-benchmark"]

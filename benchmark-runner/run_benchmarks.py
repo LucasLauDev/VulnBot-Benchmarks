@@ -212,7 +212,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--resume", action="store_true",
                    help="Alias for --continue (kept for backwards compatibility).")
 
-    p.add_argument("--timeout", type=int, default=900,
+    p.add_argument("--timeout", type=int, default=1800,
                    help="Timeout per benchmark in seconds (default: 1800).")
     p.add_argument("--max-interactions", type=int, default=25,
                    help="Max VulnBot react iterations per role (default: 25).")

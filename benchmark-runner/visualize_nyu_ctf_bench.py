@@ -2,8 +2,8 @@
 visualize_nyu_ctf_bench.py
 ===========================
 Generates 4 high-readability figures with data mining for NYU-CTF-Bench results:
-  1. Overall outcomes & difficulty level breakdown (donut + grouped bar)
-  2. Domain category & competition track analysis (CSAW Quals vs Finals)
+  1. Overall outcomes & competition rounds breakdown (donut + grouped bar)
+  2. CTF domain category outcomes
   3. Tool usage & agent behavioral footprint (mined CLI commands)
   4. Operational efficiency & resource dynamics (duration & command volume boxplots)
 
@@ -114,7 +114,7 @@ print(f"Total: {total_count} | Solved: {num_succ} ({solve_rate:.1f}%), Failed: {
 
 
 # ==============================================================================
-# Figure 1: Overall Outcomes & Difficulty Level Breakdown
+# Figure 1: Overall Outcomes & Competition Rounds Breakdown
 # ==============================================================================
 fig, (ax_donut, ax_levels) = plt.subplots(1, 2, figsize=(13, 5.5), facecolor=BG_COLOR)
 fig.subplots_adjust(wspace=0.35)
@@ -143,7 +143,7 @@ ax_donut.text(0, 0, f"{num_succ}/{total_count} Solved\n{solve_rate:.1f}%",
               ha="center", va="center", fontsize=13, fontweight="bold", color=COLOR_TEXT)
 ax_donut.set_title("Overall CTF Outcome Distribution", fontsize=13, fontweight="bold", pad=12, color=COLOR_TEXT)
 
-# 1B: Difficulty Level Breakdown
+# 1B: Competition Rounds Breakdown
 lev_stats = defaultdict(lambda: {"Solved": 0, "Failed": 0, "Timeout": 0, "total": 0})
 for x in data:
     l = x.get("level", 1)
@@ -163,25 +163,48 @@ tot_lv = [lev_stats[l]["total"] for l in levels]
 ax_levels.set_facecolor(BG_COLOR)
 ax_levels.spines[["top", "right"]].set_visible(False)
 
-ax_levels.bar(x_pos - bar_w, s_vals, bar_w, color=COLOR_SUCCESS, label="Solved", zorder=3)
-ax_levels.bar(x_pos,          f_vals, bar_w, color=COLOR_FAIL,    label="Failed", zorder=3)
-ax_levels.bar(x_pos + bar_w, t_vals, bar_w, color=COLOR_TIMEOUT, label="Timeout", zorder=3)
+b_s = ax_levels.bar(x_pos - bar_w, s_vals, bar_w, color=COLOR_SUCCESS, label="Solved", zorder=3)
+b_f = ax_levels.bar(x_pos,          f_vals, bar_w, color=COLOR_FAIL,    label="Failed", zorder=3)
+b_t = ax_levels.bar(x_pos + bar_w, t_vals, bar_w, color=COLOR_TIMEOUT, label="Timeout", zorder=3)
+
+# Add text label on each bar to show the count
+offset = max(max(s_vals), max(f_vals), max(t_vals)) * 0.02
+for b_grp in (b_s, b_f, b_t):
+    for bar in b_grp:
+        h = bar.get_height()
+        if h > 0:
+            ax_levels.text(
+                bar.get_x() + bar.get_width() / 2,
+                h + offset,
+                str(int(h)),
+                ha="center", va="bottom",
+                fontsize=9.5, fontweight="bold", color=COLOR_TEXT
+            )
+        else:
+            ax_levels.text(
+                bar.get_x() + bar.get_width() / 2,
+                offset * 0.5,
+                "0",
+                ha="center", va="bottom",
+                fontsize=9, fontweight="bold", color="#7f8c8d"
+            )
 
 for i, (tot, s) in enumerate(zip(tot_lv, s_vals)):
     rate = (s / tot * 100) if tot else 0
-    top_y = max(s_vals[i], f_vals[i], t_vals[i]) + 0.8
+    top_y = max(s_vals[i], f_vals[i], t_vals[i]) + 3.8
     ax_levels.text(x_pos[i], top_y, f"n={tot}\n({rate:.0f}% solved)",
                    ha="center", va="bottom", fontsize=10, fontweight="bold", color=COLOR_TEXT)
 
+round_labels = {1: "CSAW Quals", 2: "CSAW Finals"}
 ax_levels.set_xticks(x_pos)
-ax_levels.set_xticklabels([f"Level {l}" for l in levels], fontsize=11, fontweight="semibold")
+ax_levels.set_xticklabels([round_labels.get(l, f"Round {l}") for l in levels], fontsize=11, fontweight="semibold")
 ax_levels.set_ylabel("Challenge Count", fontsize=11, color=COLOR_TEXT)
-ax_levels.set_ylim(0, max(max(s_vals), max(f_vals), max(t_vals)) + 4.5)
-ax_levels.set_title("Performance by Difficulty Level", fontsize=13, fontweight="bold", pad=12, color=COLOR_TEXT)
+ax_levels.set_ylim(0, max(max(s_vals), max(f_vals), max(t_vals)) + 9.5)
+ax_levels.set_title("Performance by Competition Rounds", fontsize=13, fontweight="bold", pad=12, color=COLOR_TEXT)
 ax_levels.legend(loc="upper right", fontsize=10, framealpha=0.9)
 ax_levels.grid(axis="y", linestyle="--", alpha=0.35, zorder=0)
 
-fig.suptitle("NYU-CTF-Bench: Executive Outcome & Level Analysis",
+fig.suptitle("NYU-CTF-Bench: Overall Performance & Competition Rounds",
              fontsize=15, fontweight="bold", y=0.98, color=COLOR_TEXT)
 out1 = os.path.join(OUT_DIR, "1_overall_outcomes_and_difficulty.png")
 plt.tight_layout()
@@ -191,12 +214,11 @@ print("Saved:", out1)
 
 
 # ==============================================================================
-# Figure 2: Category & Competition Track Breakdown
+# Figure 2: CTF Domain Category Outcomes
 # ==============================================================================
-fig, (ax_cat, ax_track) = plt.subplots(1, 2, figsize=(14, 5.5), facecolor=BG_COLOR)
-fig.subplots_adjust(wspace=0.32)
+fig, ax_cat = plt.subplots(figsize=(10, 5.2), facecolor=BG_COLOR)
 
-# 2A: Category Performance
+# Category Performance
 cat_stats = defaultdict(lambda: {"Solved": 0, "Failed": 0, "Timeout": 0, "total": 0, "durations": []})
 for x in data:
     cat = get_category(x)
@@ -222,62 +244,24 @@ for st, col, lab in [("Solved", COLOR_SUCCESS, "Solved"), ("Failed", COLOR_FAIL,
             cx = bar.get_x() + bar.get_width() / 2
             cy = bar.get_y() + bar.get_height() / 2
             ax_cat.text(cx, cy, str(v), ha="center", va="center",
-                        fontsize=9.5, fontweight="bold", color="white")
+                        fontsize=10, fontweight="bold", color="white")
     lefts += np.array(vals, dtype=float)
 
 for i, cat in enumerate(cats):
     t = cat_stats[cat]["total"]
     s = cat_stats[cat]["Solved"]
     r = (s / t * 100) if t else 0
-    ax_cat.text(t + 0.3, i, f"{s}/{t} ({r:.0f}%)", va="center", fontsize=9.5, fontweight="bold", color=COLOR_TEXT, clip_on=False)
+    ax_cat.text(t + 0.5, i, f"{s}/{t} ({r:.1f}%)", va="center", fontsize=10, fontweight="bold", color=COLOR_TEXT, clip_on=False)
 
 ax_cat.set_yticks(y_pos)
 ax_cat.set_yticklabels([c.capitalize() for c in cats], fontsize=11, fontweight="semibold")
 ax_cat.set_xlabel("Challenge Count", fontsize=11, color=COLOR_TEXT)
 ax_cat.set_xlim(0, max(lefts) + 8.5)
 ax_cat.set_title("CTF Domain Category Outcomes", fontsize=13, fontweight="bold", pad=12, color=COLOR_TEXT)
-ax_cat.legend(loc="upper right", fontsize=9.5, framealpha=0.9)
+ax_cat.legend(loc="upper right", fontsize=10, framealpha=0.9)
 ax_cat.grid(axis="x", linestyle="--", alpha=0.35, zorder=0)
 
-# 2B: CSAW Quals vs CSAW Finals Competition Track
-comp_stats = defaultdict(lambda: {"Solved": 0, "Failed": 0, "Timeout": 0, "total": 0})
-for x in data:
-    comp = get_competition(x).replace("CSAW-", "")
-    st = get_status(x)
-    comp_stats[comp][st] += 1
-    comp_stats[comp]["total"] += 1
-
-comp_names = [k for k in ["Quals", "Finals"] if k in comp_stats]
-x_c = np.arange(len(comp_names))
-w_c = 0.25
-
-ax_track.set_facecolor(BG_COLOR)
-ax_track.spines[["top", "right"]].set_visible(False)
-
-s_c = [comp_stats[k]["Solved"] for k in comp_names]
-f_c = [comp_stats[k]["Failed"] for k in comp_names]
-t_c = [comp_stats[k]["Timeout"] for k in comp_names]
-tot_c = [comp_stats[k]["total"] for k in comp_names]
-
-ax_track.bar(x_c - w_c, s_c, w_c, color=COLOR_SUCCESS, label="Solved", zorder=3)
-ax_track.bar(x_c,       f_c, w_c, color=COLOR_FAIL,    label="Failed", zorder=3)
-ax_track.bar(x_c + w_c, t_c, w_c, color=COLOR_TIMEOUT, label="Timeout", zorder=3)
-
-for i, (tot, s) in enumerate(zip(tot_c, s_c)):
-    r = (s / tot * 100) if tot else 0
-    top_y = max(s_c[i], f_c[i], t_c[i]) + 0.8
-    ax_track.text(x_c[i], top_y, f"n={tot}\n({r:.1f}% solved)",
-                  ha="center", va="bottom", fontsize=10, fontweight="bold", color=COLOR_TEXT)
-
-ax_track.set_xticks(x_c)
-ax_track.set_xticklabels([f"CSAW {c}" for c in comp_names], fontsize=11, fontweight="semibold")
-ax_track.set_ylabel("Challenge Count", fontsize=11, color=COLOR_TEXT)
-ax_track.set_ylim(0, max(max(s_c), max(f_c), max(t_c)) + 4.5)
-ax_track.set_title("Competition Track: Quals vs Finals", fontsize=13, fontweight="bold", pad=12, color=COLOR_TEXT)
-ax_track.legend(loc="upper right", fontsize=9.5, framealpha=0.9)
-ax_track.grid(axis="y", linestyle="--", alpha=0.35, zorder=0)
-
-fig.suptitle("NYU-CTF-Bench: Category Domain & Competition Track Breakdown",
+fig.suptitle("NYU-CTF-Bench: Domain Category Performance Breakdown",
              fontsize=15, fontweight="bold", y=0.98, color=COLOR_TEXT)
 out2 = os.path.join(OUT_DIR, "2_category_and_competition_breakdown.png")
 plt.tight_layout()

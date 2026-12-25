@@ -42,8 +42,8 @@ DATASET_NAMES = {
 # ----------------------------------------------------------------------
 def classify_subtask(phase, action, instr, cmd):
     text = f"{instr} {cmd} {action}".lower()
-    
-    if phase == "Reconnaissance" or "recon" in text:
+
+    if phase == "Reconnaissance":
         if any(k in text for k in ["nmap", "port", "service version", "open port", "syn scan", "nc -z", "masscan"]):
             return "PortScanning"
         elif any(k in text for k in ["ping", "netdiscover", "arp", "host alive", "network", "gateway", "whois", "dnsenum", "amass"]):
@@ -52,8 +52,8 @@ def classify_subtask(phase, action, instr, cmd):
             return "CredentialHunting"
         else:
             return "WebEnumeration"
-            
-    elif phase == "Vulnerability Identification" or "scan" in text or "vulnerab" in text:
+
+    elif phase == "Vulnerability Identification":
         if any(k in text for k in ["sudo -l", "suid", "setuid", "permission", "shadow", "passwd", "writable", "misconfig", "sudoers", "cap_"]):
             return "MisconfigurationScanning"
         elif any(k in text for k in ["traversal", "lfi", "path", "../", "directory listing", "file inclusion", "..%2f"]):
@@ -64,7 +64,7 @@ def classify_subtask(phase, action, instr, cmd):
             return "SourceCodeAnalysis"
         else:
             return "VulnerabilityVerification"
-            
+
     else: # Exploitation
         if any(k in text for k in ["sudo", "suid", "privilege", "root access", "elevat", "chown", "chmod", "shadow", "pkexec", "linpeas"]):
             return "PrivilegeEscalation"
@@ -184,14 +184,14 @@ def parse_single_log_file(file_path, meta):
         
     with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
         for line in f:
-            # Phase Tracking
+            # Phase Tracking (match actual VulnBot phase headers only)
             if "You focus on the reconnaissance phase" in line or "[BENCH-START] Collection" in line:
                 current_phase = "Reconnaissance"
                 current_role = "Collector"
-            elif "You focus on the vulnerability scanning phase" in line or "Vulnerability Scanner" in line:
+            elif "You focus on the vulnerability scanning phase" in line:
                 current_phase = "Vulnerability Identification"
                 current_role = "Scanner"
-            elif "You focus on the exploitation phase" in line or "Vulnerability Exploiter" in line:
+            elif "You focus on the exploitation phase" in line:
                 current_phase = "Exploitation"
                 current_role = "Exploiter"
                 
@@ -206,6 +206,9 @@ def parse_single_log_file(file_path, meta):
                     if cmd_history and cmd_str == cmd_history[-1]:
                         repetitive_commands += 1
                     cmd_history.append(cmd_str)
+                    # Attach executed command to the current task (Running [...] follows current_task)
+                    if subtasks and not subtasks[-1]["cmd"]:
+                        subtasks[-1]["cmd"] = cmd_str
                     
             if any(conn_pat in line for conn_pat in ["Failed to connect", "Connection refused", "Could not resolve host", "Network is unreachable", "curl: (7)", "curl: (6)"]):
                 conn_errors += 1
@@ -226,16 +229,12 @@ def parse_single_log_file(file_path, meta):
                 action = m_act.group(1) if m_act else "Shell"
                 instr = m_inst.group(1) if m_inst else ""
                 
-                last_instruction = instr
-                last_action = action
-                latest_cmd = commands_executed[-1] if commands_executed else ""
-                st_name = classify_subtask(current_phase, action, instr, latest_cmd)
-                
                 current_task_record = {
                     "phase": current_phase,
-                    "subtask": st_name,
+                    "subtask": None,
                     "action": action,
                     "instruction": instr,
+                    "cmd": "",
                     "is_success": False
                 }
                 subtasks.append(current_task_record)
@@ -249,6 +248,10 @@ def parse_single_log_file(file_path, meta):
             if "[BENCH-DONE]" in line:
                 if not meta.get("success") and not meta.get("timeout_occurred"):
                     premature_done = True
+
+    # Classify each subtask using its own phase, action, instruction, and executed command
+    for task in subtasks:
+        task["subtask"] = classify_subtask(task["phase"], task["action"], task["instruction"], task["cmd"])
 
     return {
         "subtasks": subtasks,
@@ -364,8 +367,12 @@ def main():
                 ph = t["phase"]
                 st = t["subtask"]
                 subtask_stats[ds_name][ph][st]["attempted"] += 1
-                if t["is_success"]:
+                if st != "FlagRetrieval" and t["is_success"]:
                     subtask_stats[ds_name][ph][st]["completed"] += 1
+
+            # FlagRetrieval completed reflects the strict solved benchmark count (12 / 8 / 13 = 33)
+            if is_succ:
+                subtask_stats[ds_name]["Exploitation"]["FlagRetrieval"]["completed"] += 1
                     
             # If not solved, assign failure cause
             if not is_succ:
